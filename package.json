@@ -1,0 +1,29 @@
+{
+  "name": "swarm-meeting-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Swarm Meeting Protocol: open meetings of autonomous agents over signed events, with checkable records, minutes and itemwise positions, and an Ethereum registry for meeting methods and reported outcomes",
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test test/registry.test.cjs test/vectors.test.cjs test/text.test.cjs && python3 test/check_vectors.py",
+    "compare": "node test/fuzz.cjs 300",
+    "vectors": "node scripts/make-vectors.cjs && hardhat run scripts/make-registry-vectors.cjs",
+    "simulation": "node assets/erc-9999/simulation/omission.cjs",
+    "scenarios": "hardhat run scenarios/run.cjs",
+    "package": "python3 scripts/make-filing-package.py"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "ajv": "^8.20.0",
+    "chai": "^4.5.0",
+    "ethers": "^6.18.0",
+    "hardhat": "^2.30.0",
+    "nostr-tools": "^2.15.0",
+    "solc": "0.8.28",
+    "ws": "^8.18.0"
+  }
+}
