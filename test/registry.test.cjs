@@ -113,10 +113,11 @@ describe("SwarmMeetingEvents", () => {
 describe("SwarmMeetingDelegation", () => {
   const d = vectors("registry").delegation;
   let h, owner, other;
-  before(async () => { h = await (await ethers.getContractFactory("Harness")).deploy(); owner = new ethers.Wallet(d.testPrivateKey); other = ethers.Wallet.createRandom(); });
+  before(async () => { h = await (await ethers.getContractFactory("Harness")).deploy(); owner = new ethers.Wallet(ethers.sha256(ethers.toUtf8Bytes(vectors("registry").description.match(/'([^']*)'/)[1]))); other = ethers.Wallet.createRandom(); });
   const sign = async (w) => w.signTypedData({ name: "Swarm Meeting Protocol", version: "1", chainId: d.chainId }, { Delegation: [{ name: "key", type: "bytes32" }, { name: "meetingId", type: "bytes32" }, { name: "acts", type: "uint256" }, { name: "validUntil", type: "uint64" }] }, { key: d.key, meetingId: d.meetingId, acts: d.acts, validUntil: d.validUntil });
 
   it("agrees with the vector", async () => {
+    expect(owner.address).to.equal(d.account);
     expect(await h.digest(d.key, d.meetingId, d.acts, d.validUntil)).to.equal(d.digest);
     expect(await h.delegated(d.account, d.key, d.meetingId, d.acts, d.validUntil, d.signature)).to.equal(true);
     expect(await sign(owner)).to.equal(d.signature);

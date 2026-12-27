@@ -55,8 +55,8 @@ function events() {
     signedAnyway("kind above 65535", { kind: 65536 }),
     signedAnyway("negative time", { created_at: -1 }),
   ];
-  const keys = Object.fromEntries(["A", "B", "C"].map((n) => [n, { secret: secretOf(n), public: room.key(n) }]));
-  write("events.json", `{\n  "description": "Section 3.1. The secret keys are test keys. serialized is the text whose SHA-256 hash is the identifier. Signatures were made with 32 zero bytes of auxiliary randomness.",\n  "keys": ${JSON.stringify(keys)},\n  "valid": [\n${lines(valid, "    ")}\n  ],\n  "invalid": [\n${lines(invalid, "    ")}\n  ]\n}\n`);
+  const keys = Object.fromEntries(["A", "B", "C"].map((n) => [n, { public: room.key(n) }]));
+  write("events.json", `{\n  "description": "Section 3.1. The private key of A is the SHA-256 hash of the UTF-8 text 'swarm-meeting-protocol test key: A', and so on for B and C. serialized is the text whose SHA-256 hash is the identifier. Signatures were made with 32 zero bytes of auxiliary randomness.",\n  "keys": ${JSON.stringify(keys)},\n  "valid": [\n${lines(valid, "    ")}\n  ],\n  "invalid": [\n${lines(invalid, "    ")}\n  ]\n}\n`);
 }
 
 // ----- roots.json

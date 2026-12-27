@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Checks the Python reader against the vectors."""
 import functools
+import hashlib
 import json
 import os
+import re
 import sys
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "erc-9999")
@@ -27,11 +29,16 @@ def main():
             failures.append(what)
 
     events = load("events")
-    secrets = {k["public"]: k["secret"] for k in events["keys"].values()}
+    text = re.search(r"'([^']*)A'", events["description"]).group(1)
+    private_keys = {}
+    for name, k in events["keys"].items():
+        made = hashlib.sha256((text + name).encode()).hexdigest()
+        check(sm.public_key(made) == k["public"], "key of " + name)
+        private_keys[k["public"]] = made
     for v in events["valid"]:
         e = v["event"]
         check(sm.is_valid(e) and sm.serialize(e) == v["serialized"], v["name"])
-        check(sm.sign_event(secrets[e["pubkey"]], e["kind"], e["created_at"], e["tags"], e["content"], bytes(32)) == e, "signing: " + v["name"])
+        check(sm.sign_event(private_keys[e["pubkey"]], e["kind"], e["created_at"], e["tags"], e["content"], bytes(32)) == e, "signing: " + v["name"])
     for v in events["invalid"]:
         check(not sm.is_valid(v["event"]), "invalid: " + v["name"])
     for x in load("roots")["lists"]:

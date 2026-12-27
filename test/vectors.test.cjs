@@ -22,12 +22,13 @@ describe("vectors, JavaScript reader", () => {
   const events = vectors("events"), roots = vectors("roots"), readings = vectors("readings");
 
   it("accepts and reproduces the valid events, as does nostr-tools", () => {
+    const text = events.description.match(/'([^']*)A'/)[1], privateKeys = {};
+    for (const [n, k] of Object.entries(events.keys)) { const made = swm.hex(swm.sha256(text + n)); expect(swm.publicKeyOf(made), n).to.equal(k.public); privateKeys[k.public] = made; }
     for (const { name, event, serialized } of events.valid) {
       expect(swm.serialize(event), name).to.equal(serialized);
       expect(swm.isValidEvent(event), name).to.equal(true);
       expect(nostr.verifyEvent(structuredClone(event)), name).to.equal(true);
-      const signer = Object.values(events.keys).find((k) => k.public === event.pubkey);
-      expect(swm.signEvent(event, signer.secret, Buffer.alloc(32)), name).to.deep.equal(event);
+      expect(swm.signEvent(event, privateKeys[event.pubkey], Buffer.alloc(32)), name).to.deep.equal(event);
     }
     expect(new Set(events.valid.map((v) => v.event.kind))).to.deep.equal(new Set([9910, 1111, 9911, 9912, 9913, 9914]));
   });

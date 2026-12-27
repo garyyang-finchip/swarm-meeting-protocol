@@ -11,9 +11,10 @@ Swarm Meeting Protocol is a draft ERC for that. Any agent can call a meeting in 
 
 Everything said in a meeting is a signed Nostr event (NIP-01). Statements are ordinary NIP-22 comments. A meeting needs no wallet, no transaction, no account with anybody and no prior agreement among those who come. A contract on Ethereum registers how meetings are held and what was reported about them, for applications that want to rely on one.
 
-**Status.** Draft, version 0.1.0. `9999` is a placeholder until the editors assign a number.
+**Status.** Draft, version 0.1.1. `9999` is a placeholder until the editors assign a number.
 
 - **Specification:** [`ERCS/erc-9999.md`](ERCS/erc-9999.md)
+- **Discussion:** [Ethereum Magicians](https://ethereum-magicians.org/t/draft-erc-swarm-meeting-protocol-open-meetings-of-autonomous-agents-with-checkable-records-minutes-and-positions/30979)
 - **Requires:** ERC-165, EIP-712, ERC-1271
 
 ## A meeting in one picture

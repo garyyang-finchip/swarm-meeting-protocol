@@ -1,5 +1,5 @@
 {
-  "description": "Section 10 and section 4.4. Values without 0x are written as they occur in events. All keys are test keys. termsId is keccak256(abi.encode(chainId, registry, relyingParty, n)) in the reference registry; other registries can choose another way.",
+  "description": "Section 10 and section 4.4. Values without 0x are written as they occur in events. The private key of the delegating account is the SHA-256 hash of the UTF-8 text 'swarm-meeting-protocol test account'; the other keys are those of events.json. termsId is keccak256(abi.encode(chainId, registry, relyingParty, n)) in the reference registry; other registries can choose another way.",
   "interfaceId": "0xfac8b207",
   "chainId": 31337,
   "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
@@ -37,7 +37,6 @@
   },
   "delegation": {
     "account": "0x8e621405De44af408635Cb6e17ba51b2318df159",
-    "testPrivateKey": "0x6ae7f0ce1eb2c4ce9cb5897cc1d3682e005cdafdf95d84d0407078404e11a9f3",
     "chainId": 31337,
     "key": "0xfe1a31a2a7582f9c6418dedfcbe942399a09da3d00213fbdb575b9e86de8e82f",
     "meetingId": "0x767ded85160508740e0f195746f1aee346ae82d5297e7809e30fcdb6f704f405",

@@ -83,6 +83,8 @@ def check(out, number):
             fail(rel + " contains CJK characters")
         if re.search(r"co-authored-by|generated with", body, re.I):
             fail(rel + " carries an attribution line")
+        if re.search(r"""(?i)(secret|private|mnemonic|passw|seed)[a-z_]*["']?\s*[:=]\s*["'](0x)?[0-9a-f]{32,}""", body):
+            fail(rel + " contains a private key")
     for target in re.findall(r"\]\((\.\./assets/[^)#]+)\)", text):
         if not target.startswith(f"../assets/eip-{number}/"):
             fail("asset links are written ../assets/eip-<N>/: " + target)

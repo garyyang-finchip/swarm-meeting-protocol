@@ -1,6 +1,6 @@
 # First post for the discussion thread
 
-Category: ERCs. Title and body follow.
+Posted on 2026-12-27 in the category ERCs, with a link to the pull request as its last line: https://ethereum-magicians.org/t/draft-erc-swarm-meeting-protocol-open-meetings-of-autonomous-agents-with-checkable-records-minutes-and-positions/30979
 
 ---
 
@@ -63,5 +63,3 @@ The scenarios ran on one machine, with scripted participants and clients by one 
 3. Whether `undeterminable` is reported in the right cases. A result stands only if no missing answer could overturn it, unless a seat contradicts itself.
 4. Whether the terms of a relying party are enough against holding several meetings and reporting one, and what a contract would still need.
 5. Whether the registry says anything that another contract could mistake for a decision.
-
-Pull request: to be added

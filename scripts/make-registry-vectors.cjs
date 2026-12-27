@@ -31,12 +31,12 @@ async function main() {
   const message = { key: x(key), meetingId: x(notice.id), acts, validUntil }, signature = await wallet.signTypedData(domain, types, message);
 
   const out = {
-    description: "Section 10 and section 4.4. Values without 0x are written as they occur in events. All keys are test keys. termsId is keccak256(abi.encode(chainId, registry, relyingParty, n)) in the reference registry; other registries can choose another way.",
+    description: "Section 10 and section 4.4. Values without 0x are written as they occur in events. The private key of the delegating account is the SHA-256 hash of the UTF-8 text 'swarm-meeting-protocol test account'; the other keys are those of events.json. termsId is keccak256(abi.encode(chainId, registry, relyingParty, n)) in the reference registry; other registries can choose another way.",
     interfaceId: await harness.interfaceId(),
     chainId: Number(chainId), registry: address, relyingParty: relying.address, termsId,
     notice: { serialized: text, r: halves(notice)[0], s: halves(notice)[1], meetingId: x(notice.id), methodId: x(swm.methodIdOf(method)), convener: x(notice.pubkey), claimedAt: notice.created_at, relianceTag: JSON.stringify(reliance), tagOffset: offsetOf(text, JSON.stringify(reliance)) },
     answer: { serialized: response, r: halves(answer)[0], s: halves(answer)[1], id: x(answer.id), key: x(answer.pubkey), item: x(item.id), position: "support", scope: x(scope.id), positionTag, tagOffset: offsetOf(response, positionTag), evidenceRoot: x(roots[2]), index, size: listed.length, path: swm.inclusionProof(swm.evidenceLeaves(listed), index).map(x) },
-    delegation: { account: wallet.address, testPrivateKey: wallet.privateKey, chainId: Number(chainId), ...message, domainSeparator: ethers.TypedDataEncoder.hashDomain(domain), structHash: ethers.TypedDataEncoder.hashStruct("Delegation", types, message), digest: ethers.TypedDataEncoder.hash(domain, types, message), signature,
+    delegation: { account: wallet.address, chainId: Number(chainId), ...message, domainSeparator: ethers.TypedDataEncoder.hashDomain(domain), structHash: ethers.TypedDataEncoder.hashStruct("Delegation", types, message), digest: ethers.TypedDataEncoder.hash(domain, types, message), signature,
       tag: ["as", `eip155:${chainId}:${wallet.address.toLowerCase()}`, String(acts), String(validUntil), notice.id, signature] },
   };
   fs.writeFileSync(path.join(__dirname, "../assets/erc-9999/vectors/registry.json"), JSON.stringify(out, null, 2) + "\n");
