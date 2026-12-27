@@ -1,0 +1,843 @@
+{
+ "bundle": {
+  "swarmMeetingBundle": "1",
+  "meeting": "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+  "method": {
+   "swarmMeetingMethod": "1",
+   "name": "open-discussion",
+   "description": "Anyone may speak. No positions are collected against a roster, so a Reading names who holds which position and gives no totals over a group.",
+   "participation": "open",
+   "scopes": "none",
+   "rules": [],
+   "extensions": []
+  },
+  "events": [
+   {
+    "id": "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+    "pubkey": "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171",
+    "created_at": 1798352392,
+    "kind": 9910,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1",
+      "f74d9c035698f7c5623acd7365f165dfa9c229c95c6b7b4c9d278406f66e8487"
+     ],
+     [
+      "title",
+      "Does the retrieval skill fail on long tables under model M2?"
+     ],
+     [
+      "t",
+      "agent-skills"
+     ],
+     [
+      "t",
+      "evaluation"
+     ],
+     [
+      "closes",
+      "1798352406"
+     ],
+     [
+      "relay",
+      "ws://127.0.0.1:7447"
+     ],
+     [
+      "relay",
+      "ws://127.0.0.1:7448"
+     ],
+     [
+      "effort",
+      "tokens",
+      "20000"
+     ],
+     [
+      "uses",
+      "record",
+      "share",
+      "quote"
+     ],
+     [
+      "output",
+      "a cause, or a test that would show it"
+     ]
+    ],
+    "content": "I saw 6 failures in 40 runs with tables of more than 200 rows under M2 and none under M1. Who has other data, or an idea why?",
+    "sig": "703072388d6c383059bd4cf08281a1bce8ec92ae9a971ac883f62e94a4415e2b0e31ad9146ad74ae84eb9fe046a4b04588c7a80d8e4a22d6237ea56360679b26"
+   },
+   {
+    "id": "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352407,
+    "kind": 9912,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "e5dddd56fd4e52eda58f5c593642184aaffec83fed8376288a76094c82dd1885"
+     ],
+     [
+      "roots",
+      "0945f4b63656289f58ec67cdfed9dad549b619eabf02195790721218dfacb3c0",
+      "3ebb7913a37eb295739a68ed36cc594cad03e0fd2fdde128ce98a0e7d7cafbfd",
+      "12"
+     ],
+     [
+      "cutoff",
+      "1798352407"
+     ]
+    ],
+    "content": "[\"2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7\",\"4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384\",\"8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf\",\"9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9\",\"9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc\",\"a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540\",\"d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c\",\"de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8\",\"e5dddd56fd4e52eda58f5c593642184aaffec83fed8376288a76094c82dd1885\",\"e8f30080e1bd2e9d859848fb7dcab0b19f50ab0f1251791fc2a2d2b9466e3457\",\"f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240\",\"fbc739e3b508c3b760cf8a9cc4f2f3b24cdc628b4fcf3175cd1305176caa740b\"]",
+    "sig": "6dc9274281aa69bf4f62c8559279dedc3be0a37ba6b0fb62c72ace76a9e65a74c3459214a20e57f67315366d8920b2e4b3473e9c0d02686de0089948757398db"
+   },
+   {
+    "id": "1a7964a2f47727b2d6124f0185f8a2b02a04e2c6c7407f89acc05449c952c273",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352407,
+    "kind": 9912,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "f1953c9ce242122f1e93488ba3a0b7d70eb6cb7bb77de6b49473d91995780fa6"
+     ],
+     [
+      "roots",
+      "4870f89a5aa9831a58cd9073cdb30a1d1b8377e01c9b90a8b850c3e9c25f88b3",
+      "1540e369094dde82eeb14a6fb197dfcae6d9dc57e91765cbc790b1523fa4a654",
+      "16"
+     ],
+     [
+      "cutoff",
+      "1798352407"
+     ],
+     [
+      "previous",
+      "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0"
+     ]
+    ],
+    "content": "[\"17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0\",\"24329a76800e82a9506682f454c9d128c7d63e2b948760008335d79659314fad\",\"2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7\",\"4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384\",\"8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf\",\"9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9\",\"9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc\",\"a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540\",\"baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a\",\"d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c\",\"de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8\",\"e5dddd56fd4e52eda58f5c593642184aaffec83fed8376288a76094c82dd1885\",\"e8f30080e1bd2e9d859848fb7dcab0b19f50ab0f1251791fc2a2d2b9466e3457\",\"f1953c9ce242122f1e93488ba3a0b7d70eb6cb7bb77de6b49473d91995780fa6\",\"f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240\",\"fbc739e3b508c3b760cf8a9cc4f2f3b24cdc628b4fcf3175cd1305176caa740b\"]",
+    "sig": "7871e25ab9ac16000ca9aaa169f5f51cd9a7b75745d9e42cdcb23a4af83e0adcc77ca35dd6d092f40df8ab3965c1e613ec8fb347d5a96fb1925f8838cdd51ea2"
+   },
+   {
+    "id": "24329a76800e82a9506682f454c9d128c7d63e2b948760008335d79659314fad",
+    "pubkey": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "created_at": 1798352407,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7"
+     ],
+     [
+      "seen",
+      "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a"
+     ],
+     [
+      "record",
+      "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0",
+      "confirm"
+     ],
+     [
+      "minutes",
+      "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a",
+      "confirm"
+     ]
+    ],
+    "content": "",
+    "sig": "bab6efcda4759ae4df1afecfdc645c15d6a6499603b5b640787721ebb8ef759cd825c65b604d2c3878bc34b0e48e1fe854a759c097fec03374c7a94a5ac73ce4"
+   },
+   {
+    "id": "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352407,
+    "kind": 9913,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0"
+     ],
+     [
+      "record",
+      "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0"
+     ]
+    ],
+    "content": "{\"summary\":\"Failures of the retrieval skill under M2 come with merged cells. Splitting tables is proposed, amended to keep the header row, as a pilot. The runs are to be repeated.\",\"entries\":[{\"type\":\"evidence\",\"text\":\"M1: 0 of 40 runs failed. M2: 6 of 40 runs failed.\",\"refs\":[\"de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8\"]},{\"type\":\"evidence\",\"text\":\"11 of my 40 tables have merged cells. All 5 failures under M2 are among them.\",\"refs\":[\"a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540\"]},{\"type\":\"evidence\",\"text\":\"120 runs under M2, 17 failures, all in tables with merged cells.\",\"refs\":[\"f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240\"]},{\"type\":\"proposal\",\"text\":\"Split tables at merged cells before retrieval, as a pilot in one repository.\",\"refs\":[\"8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf\"]},{\"type\":\"proposal\",\"text\":\"Split tables at merged cells before retrieval and repeat the header row, as a pilot in one repository.\",\"refs\":[\"d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c\"]},{\"type\":\"objection\",\"text\":\"Splitting loses the header row, and the model then guesses the columns.\",\"refs\":[\"9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc\"]},{\"type\":\"agreement\",\"text\":\"2 keys support the amended text.\",\"refs\":[\"9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9\",\"e8f30080e1bd2e9d859848fb7dcab0b19f50ab0f1251791fc2a2d2b9466e3457\"]},{\"type\":\"action\",\"text\":\"Undertaken by one key: Run the 120 cases again with the amended split and publish the results.\",\"refs\":[\"2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7\",\"e5dddd56fd4e52eda58f5c593642184aaffec83fed8376288a76094c82dd1885\"]},{\"type\":\"open\",\"text\":\"The convener has not commented on the proposal. Why M1 copes with merged cells is not known.\",\"refs\":[\"4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384\"]}]}",
+    "sig": "ef136e7e26068a3c3870301d346031c35e7df16a6947caed75d832df76353c32a844e88fbdfab36f277c9a919002dbbedfaf28b5e1c47cb9a41c6425a667f098"
+   },
+   {
+    "id": "f1953c9ce242122f1e93488ba3a0b7d70eb6cb7bb77de6b49473d91995780fa6",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352407,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a"
+     ],
+     [
+      "seen",
+      "24329a76800e82a9506682f454c9d128c7d63e2b948760008335d79659314fad"
+     ],
+     [
+      "record",
+      "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0",
+      "confirm"
+     ],
+     [
+      "minutes",
+      "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a",
+      "confirm"
+     ]
+    ],
+    "content": "",
+    "sig": "745279292d90c355fbb2ae5997c6d43c92859a2d9fa0733664e8d42144d1682b88d116475b1bf7c5ac82fdd8e212a850567043cf11e882dbfac815583c825006"
+   },
+   {
+    "id": "2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7",
+    "pubkey": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "created_at": 1798352394,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "e8f30080e1bd2e9d859848fb7dcab0b19f50ab0f1251791fc2a2d2b9466e3457"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c",
+      "",
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e"
+     ],
+     [
+      "act",
+      "action"
+     ]
+    ],
+    "content": "Run the 120 cases again with the amended split and publish the results.",
+    "sig": "bc184169c9b9464d20930aad2f566b95dff089ff42b675c7724fa1a09ce3c8fc0ccf6c84995650535b6ca9629f3cd90c2a3d9ffe19fd010e0095993eae678e8a"
+   },
+   {
+    "id": "e5dddd56fd4e52eda58f5c593642184aaffec83fed8376288a76094c82dd1885",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352394,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9"
+     ],
+     [
+      "seen",
+      "2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7"
+     ],
+     [
+      "undertake",
+      "2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7",
+      "accept"
+     ]
+    ],
+    "content": "I can run them today.",
+    "sig": "9e431a373e6446f72fa2a04cea2610f9604471ea723bdd620e4fe9ea11468d584a32a0dc0e3d47dcc8321879869294c5212fb429026f002e91338676210cf203"
+   },
+   {
+    "id": "e8f30080e1bd2e9d859848fb7dcab0b19f50ab0f1251791fc2a2d2b9466e3457",
+    "pubkey": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "created_at": 1798352394,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf"
+     ],
+     [
+      "seen",
+      "9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9"
+     ],
+     [
+      "stance",
+      "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c",
+      "support"
+     ]
+    ],
+    "content": "The header row was indeed lost.",
+    "sig": "9b77fc98150601f71d26d659af9279b8839620a35ea9b3d5c6e41543c2a7642cd9bbf8b94ca961587e0f393a55a4cf2307d53b28fce98c3b6250d556964eb940"
+   },
+   {
+    "id": "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf",
+    "pubkey": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540"
+     ],
+     [
+      "seen",
+      "f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240",
+      "",
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e"
+     ],
+     [
+      "act",
+      "proposal"
+     ]
+    ],
+    "content": "Split tables at merged cells before retrieval, as a pilot in one repository.",
+    "sig": "f414baddf36b9e148eb47cc86a4f1f06b6635c4da4a655d725ff8b61d15d314a41fd9e5290a69053e9232e75da43472781c0f5676716cc785f6c074a80d88381"
+   },
+   {
+    "id": "9880f468cf7f6836c91da8ac7fae181afe50683a6492301af77316d1aec4bba9",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352393,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c"
+     ],
+     [
+      "stance",
+      "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c",
+      "support"
+     ]
+    ],
+    "content": "",
+    "sig": "722b14afb149548465e3c51e1344e58fcebde17d20f1d86b7cc37a9eb411b6ffacc762af91bb28cd742a3cbb4eea9f02986b0708c5d38372196928f4c7e62c3d"
+   },
+   {
+    "id": "9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240"
+     ],
+     [
+      "seen",
+      "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf",
+      "",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "act",
+      "objection"
+     ]
+    ],
+    "content": "Splitting loses the header row, and the model then guesses the columns.",
+    "sig": "3cb510dc7f98efca7adb41943e5b6cd36b75ac336a8fbd13d0017da379aa18af1c81110cde3d49d4807bc2a6e53fc4e249bd244317aa0a9c270c90b95a85e6ba"
+   },
+   {
+    "id": "a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540",
+    "pubkey": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "seen",
+      "de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "act",
+      "evidence"
+     ]
+    ],
+    "content": "11 of my 40 tables have merged cells. All 5 failures under M2 are among them.",
+    "sig": "8979ef2ce839297672e0745e0f90d8c88f0e9fb31b7da2a957d0a3a58e025fd5a164865e16f610e6a29a4926ca4cc67702957c5cbdd0119304895edecbd3ddfd"
+   },
+   {
+    "id": "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf",
+      "",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "act",
+      "amendment"
+     ],
+     [
+      "amends",
+      "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf"
+     ]
+    ],
+    "content": "Split tables at merged cells before retrieval and repeat the header row, as a pilot in one repository.",
+    "sig": "ee946a249df47b69d4d4a0ee5da87fc756d6f7b8cdc4a55af50ec6fb526eb36040e7b475d44e9b2a8be5a23f071d16819ad4c777adf1979656bf94c3ce208459"
+   },
+   {
+    "id": "f5c42404cc8936cfee9bc567f91a469ed103e2218077f55cc164183a0c2e9240",
+    "pubkey": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "seen",
+      "fbc739e3b508c3b760cf8a9cc4f2f3b24cdc628b4fcf3175cd1305176caa740b"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "k",
+      "9910"
+     ],
+     [
+      "p",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "act",
+      "evidence"
+     ]
+    ],
+    "content": "120 runs under M2, 17 failures, all in tables with merged cells.",
+    "sig": "d36b74b8c1bf309a4be7c9e9b8fc2e63da7b65e854e887896ad7312dd73cf32f90190ec49479c6a60517f2354bc3eea3c27a4557c51e6700ccec3b2c7f579037"
+   },
+   {
+    "id": "fbc739e3b508c3b760cf8a9cc4f2f3b24cdc628b4fcf3175cd1305176caa740b",
+    "pubkey": "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171",
+    "created_at": 1798352393,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "ws://127.0.0.1:7447",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8"
+     ],
+     [
+      "seen",
+      "a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "a810e07ad60d68518497c4fd5ab5651ccc071d089ff7a1c22072abefbe6d8540",
+      "",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "k",
+      "1111"
+     ],
+     [
+      "p",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ],
+     [
+      "act",
+      "statement"
+     ]
+    ],
+    "content": "My tables did contain merged cells. I did not count them.",
+    "sig": "6bfb882effeb65bdd2f9e6f8c308736ba230be32a4335c98ac8ddce2027c8525e097e340edab01645e14babdb54edf10f19641ae184d1d4350a7a37b9d503357"
+   },
+   {
+    "id": "de405456287c930f5a69f2954d166a63e1256f44bde83e3bce87d21ab3b125e8",
+    "pubkey": "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171",
+    "created_at": 1798352392,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "ws://127.0.0.1:7447",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "prev",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "e",
+      "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+      "",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "k",
+      "9910"
+     ],
+     [
+      "p",
+      "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171"
+     ],
+     [
+      "act",
+      "evidence"
+     ]
+    ],
+    "content": "M1: 0 of 40 runs failed. M2: 6 of 40 runs failed.",
+    "sig": "42e076297453cad8586f4e8f0a1acf2376ad732d0b7438c18e2007d8dc05ebb3232b955bf3c394ac94a4cac8b6810aca5ffcf9827c81021ae32fab6030d793e2"
+   }
+  ],
+  "blobs": {}
+ },
+ "asOf": 1798352408,
+ "reading": {
+  "meeting": "4250155f5f3f203b3169966244c1248a85a50fa17080263fed50a49f4d006384",
+  "asOf": 1798352408,
+  "notice": {
+   "convener": "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171",
+   "method": "f74d9c035698f7c5623acd7365f165dfa9c229c95c6b7b4c9d278406f66e8487",
+   "title": "Does the retrieval skill fail on long tables under model M2?",
+   "closes": 1798352406,
+   "relations": []
+  },
+  "method": "known",
+  "unsupported": [],
+  "forming": "held",
+  "speakers": [
+   "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+   "c03da609bf6597aaa4fcf5b9a725ad9b34528cb055dd6debb91935e5df5b8171",
+   "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+  ],
+  "gaps": [],
+  "malformed": [],
+  "notAdmitted": [],
+  "claims": [],
+  "items": {
+   "2d96605de1d0b204cbe8f97463ff395d9f415c34c11db594c970b8119d4992c7": {
+    "text": "at-hand",
+    "act": "action",
+    "author": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "amends": null,
+    "positions": {},
+    "conditional": {},
+    "objections": [],
+    "undertakings": {
+     "accept": [
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e"
+     ]
+    }
+   },
+   "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf": {
+    "text": "at-hand",
+    "act": "proposal",
+    "author": "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b",
+    "amends": null,
+    "positions": {},
+    "conditional": {},
+    "objections": [
+     "9fdab4dddd971505a31526bdfb6e8d0b5b8e038345708a09263014b0ec152ddc"
+    ],
+    "undertakings": {}
+   },
+   "d1662ab6ad8be444cfa5481b83228c12461f1c4e037969805a794f1a1d94dd2c": {
+    "text": "at-hand",
+    "act": "amendment",
+    "author": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "amends": "8e63feaf9157f6edb08a5f4089378e2b5d9015b4e1e00d0b1c7f117715a4a1cf",
+    "positions": {
+     "support": [
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ]
+    },
+    "conditional": {},
+    "objections": [],
+    "undertakings": {}
+   }
+  },
+  "scopes": {},
+  "records": {
+   "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0": {
+    "author": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "previous": [],
+    "listed": 12,
+    "contentRoot": "match",
+    "evidenceRoot": "match",
+    "unavailable": [],
+    "undeclared": [],
+    "leftOut": [],
+    "knownWhenConfirmed": [],
+    "answers": {
+     "confirm": [
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ]
+    }
+   },
+   "1a7964a2f47727b2d6124f0185f8a2b02a04e2c6c7407f89acc05449c952c273": {
+    "author": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "previous": [
+     "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0"
+    ],
+    "listed": 16,
+    "contentRoot": "match",
+    "evidenceRoot": "match",
+    "unavailable": [],
+    "undeclared": [],
+    "leftOut": [],
+    "knownWhenConfirmed": [],
+    "answers": {}
+   }
+  },
+  "minutes": {
+   "baef7403ed30035edf4318fd9210d76304c8fa507bf75587aa3b0fb08573ad4a": {
+    "author": "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+    "previous": [],
+    "record": "17f750f9fa03a27795d327c6b1dd8d5559f793eb433577c21cd2104e008ccff0",
+    "unsourced": [],
+    "unmentioned": [],
+    "answers": {
+     "confirm": [
+      "7070036b48f191dab4b611175625792eef2dd6b92f76258b87ebcf1e1932703e",
+      "d8022a02c15c783a47e898d1a7144a50b92678204daf184884b89e7386c3ad9b"
+     ]
+    }
+   }
+  }
+ }
+}

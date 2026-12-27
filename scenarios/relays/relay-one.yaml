@@ -1,0 +1,16 @@
+# Relay one: the third-party package nostr-relay (Python).
+DEBUG: false
+relay_name: relay one
+storage:
+  sqlalchemy.url: sqlite+aiosqlite:////tmp/swarm-meeting-relay-one.sqlite3
+  validators:
+    - nostr_relay.validators.is_signed
+gunicorn:
+  bind: 127.0.0.1:7447
+  workers: 1
+  loglevel: error
+authentication:
+  enabled: false
+message_timeout: 1800
+subscription_limit: 32
+max_limit: 6000

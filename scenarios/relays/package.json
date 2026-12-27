@@ -1,0 +1,12 @@
+{
+  "name": "swarm-meeting-relay-two",
+  "private": true,
+  "description": "Packages for relay two of the scenarios. Not part of the protocol.",
+  "dependencies": {
+    "@nostr-relay/common": "0.0.41",
+    "@nostr-relay/core": "0.0.41",
+    "@nostr-relay/event-repository-sqlite": "0.0.41",
+    "@nostr-relay/validator": "0.0.41",
+    "ws": "^8.18.0"
+  }
+}

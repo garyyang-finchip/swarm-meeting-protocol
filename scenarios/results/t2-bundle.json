@@ -1,0 +1,545 @@
+{
+ "bundle": {
+  "swarmMeetingBundle": "1",
+  "meeting": "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+  "method": {
+   "swarmMeetingMethod": "1",
+   "name": "seats-by-convener",
+   "description": "Anyone may speak. The convener may open a scope on an item version. Positions given in a scope are final. Deadlines rest on the times that respondents wrote themselves.",
+   "participation": "open",
+   "scopes": "convener",
+   "rules": [
+    {
+     "id": "two-seats",
+     "type": "threshold",
+     "need": {
+      "seats": 2
+     },
+     "counts": [
+      "support"
+     ],
+     "blockedBy": null,
+     "revisable": false,
+     "cutoff": "claimed"
+    },
+    {
+     "id": "two-thirds",
+     "type": "threshold",
+     "need": {
+      "share": [
+       2,
+       3
+      ]
+     },
+     "counts": [
+      "support"
+     ],
+     "blockedBy": null,
+     "revisable": false,
+     "cutoff": "claimed"
+    },
+    {
+     "id": "no-seat-against",
+     "type": "threshold",
+     "need": {
+      "above": [
+       1,
+       2
+      ]
+     },
+     "counts": [
+      "support",
+      "no-objection"
+     ],
+     "blockedBy": 1,
+     "revisable": false,
+     "cutoff": "claimed"
+    }
+   ],
+   "extensions": []
+  },
+  "events": [
+   {
+    "id": "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+    "pubkey": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "created_at": 1798352413,
+    "kind": 9910,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1",
+      "da3117d291c98c56f89245fa1c767856f29d20240ded809d76fcaa0dfbca7d17"
+     ],
+     [
+      "title",
+      "Adopt format F for shared results?"
+     ],
+     [
+      "t",
+      "formats"
+     ],
+     [
+      "closes",
+      "1798352473"
+     ],
+     [
+      "relay",
+      "ws://127.0.0.1:7447"
+     ],
+     [
+      "relay",
+      "ws://127.0.0.1:7448"
+     ]
+    ],
+    "content": "One format would save everybody the conversion.",
+    "sig": "717dfe3d603b8980412389eb7395a355040b3848232929b36f6e4703902ae7c7924d4ff4370058bb46f1e07d3fee522a92053bed7574299e6954a1a38653e8b5"
+   },
+   {
+    "id": "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448",
+    "pubkey": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "created_at": 1798352413,
+    "kind": 1111,
+    "tags": [
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "ws://127.0.0.1:7447",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e"
+     ],
+     [
+      "K",
+      "9910"
+     ],
+     [
+      "P",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "e",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "k",
+      "9910"
+     ],
+     [
+      "p",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "act",
+      "proposal"
+     ]
+    ],
+    "content": "Adopt format F, version 2, for shared results.",
+    "sig": "e02e21ac74029f2bba89a09853d8451ae08d8af3b53c96097140323002c60398303789a46de8931b7ac01f2fadc4f7af8c02dd656861ac3e7da60b331f15b4a5"
+   },
+   {
+    "id": "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c",
+    "pubkey": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "created_at": 1798352414,
+    "kind": 9911,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "ws://127.0.0.1:7447",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448"
+     ],
+     [
+      "item",
+      "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448"
+     ],
+     [
+      "rule",
+      "two-seats"
+     ],
+     [
+      "seat",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "seat",
+      "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8"
+     ],
+     [
+      "seat",
+      "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67"
+     ],
+     [
+      "closes",
+      "1798352418"
+     ]
+    ],
+    "content": "",
+    "sig": "a07dac2452d95b8abfba4b2de9dd6924f3df9fbaee7f01e841c305cc11d91cacbf366bdfbd996328b50997759f4a80822f17b965b5349f0054aede7c23da713e"
+   },
+   {
+    "id": "b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02",
+    "pubkey": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "created_at": 1798352415,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "ws://127.0.0.1:7447",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c"
+     ],
+     [
+      "stance",
+      "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448",
+      "support",
+      "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c"
+     ]
+    ],
+    "content": "",
+    "sig": "710bc96de666cc0838e3362741703ef10b4ab2a3b09cb3c0c890fbe56b3562c9810296cfeb02aa5b0ec79957743aa52cc41c9048fb7af558eeea77d4da183140"
+   },
+   {
+    "id": "fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1",
+    "created_at": 1798352415,
+    "pubkey": "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8",
+    "kind": 9914,
+    "sig": "8e3ffe9b6d0baec4e8b54163d74c02151926a036448cf3ad168f7147f189163b9f0fb0aa7a7e77c5aa5eb78e7535806ffc0ccc3011fbb579ebac3f770d0e556d",
+    "content": "",
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "seen",
+      "b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02"
+     ],
+     [
+      "stance",
+      "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448",
+      "support",
+      "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c"
+     ]
+    ]
+   },
+   {
+    "id": "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9",
+    "pubkey": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "created_at": 1798352419,
+    "kind": 9912,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "ws://127.0.0.1:7447",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02"
+     ],
+     [
+      "seen",
+      "fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1"
+     ],
+     [
+      "roots",
+      "2c0ec0ab581156041712df69c6b4143125c0cded85cbf38726d9cf8207566dba",
+      "54a8776774fcfe179290b6d2d49b00fec014cfcf3c64d04effc2838a7cf83a45",
+      "5"
+     ],
+     [
+      "cutoff",
+      "1798352418"
+     ]
+    ],
+    "content": "[\"79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448\",\"b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02\",\"d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c\",\"e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e\",\"fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1\"]",
+    "sig": "7ffd63fcc246cf623f91fdd8f2fc29d2f01f4336dcb01dfb19ac42d7f55af1a38dd502a1e014b83369fa3e4ef8f9b7098b9da593281aba627ef407e0d6013b98"
+   },
+   {
+    "id": "a7a8f7c7c4927437b3e5562ff5e6883e3592d28fc00ac0ff1e13376ef4dcbdc8",
+    "created_at": 1798352420,
+    "pubkey": "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8",
+    "kind": 9914,
+    "sig": "8f6b370e782c4a31f4dc061abb8d30ae522ddef3b213ab5e8a736f029b1381a1a62ca34860f1785f07a7d59fdc98e58139d15ff5c118301ab6d5905b4edc7662",
+    "content": "",
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1"
+     ],
+     [
+      "seen",
+      "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9"
+     ],
+     [
+      "record",
+      "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9",
+      "confirm"
+     ]
+    ]
+   },
+   {
+    "id": "a0c266ba412c3ed0b79067766459b7aaae5710610106fbe4a4ab878c8de1b8c8",
+    "pubkey": "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67",
+    "created_at": 1798352415,
+    "kind": 9914,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "seen",
+      "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c"
+     ],
+     [
+      "stance",
+      "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448",
+      "oppose",
+      "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c"
+     ]
+    ],
+    "content": "Version 2 has no field for the unit.",
+    "sig": "326ac99b5b3218e35a9cc20806262ed8b86ad12c2b3cbf633200399d6054d1ee1ce177b38bf369a048dc28dd76a3952cb37d98b26d1854a159d6ff11171ca4a0"
+   },
+   {
+    "id": "9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48",
+    "pubkey": "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67",
+    "created_at": 1798352419,
+    "kind": 9912,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "a0c266ba412c3ed0b79067766459b7aaae5710610106fbe4a4ab878c8de1b8c8"
+     ],
+     [
+      "roots",
+      "f0d42fa2ff5c0e6fe5fa62f7800543de2dd4e8c9915452604a427d75756f93a2",
+      "7dc8183429abc34b13f16744a8675ae8389dc377daadd5f2208f37ccc02528af",
+      "4"
+     ],
+     [
+      "cutoff",
+      "1798352418"
+     ]
+    ],
+    "content": "[\"79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448\",\"a0c266ba412c3ed0b79067766459b7aaae5710610106fbe4a4ab878c8de1b8c8\",\"d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c\",\"e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e\"]",
+    "sig": "b9b5a48998cee5fbf5db96f50053c33fc635a153cb0c2c8cb337192040664db1cc1930a60c178c651db35d467563c38f7e23468849cc4e54f651514f5d6f07e8"
+   },
+   {
+    "pubkey": "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8",
+    "created_at": 1798352421,
+    "kind": 9912,
+    "tags": [
+     [
+      "swarm-meeting",
+      "1"
+     ],
+     [
+      "E",
+      "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+      "",
+      "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+     ],
+     [
+      "prev",
+      "a7a8f7c7c4927437b3e5562ff5e6883e3592d28fc00ac0ff1e13376ef4dcbdc8"
+     ],
+     [
+      "seen",
+      "9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48"
+     ],
+     [
+      "roots",
+      "a489cef50673c17d32c44ac84954a78e118bc2c3f8d5c0e7377445e49a76ec21",
+      "96f4c7f97d1e4b0db8606be5a030116870157c12ef916cc2fd92b4fdee1b6c10",
+      "9"
+     ],
+     [
+      "cutoff",
+      "1798352421"
+     ],
+     [
+      "previous",
+      "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9"
+     ],
+     [
+      "previous",
+      "9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48"
+     ]
+    ],
+    "content": "[\"79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448\",\"9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48\",\"a0c266ba412c3ed0b79067766459b7aaae5710610106fbe4a4ab878c8de1b8c8\",\"a7a8f7c7c4927437b3e5562ff5e6883e3592d28fc00ac0ff1e13376ef4dcbdc8\",\"b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02\",\"b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9\",\"d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c\",\"e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e\",\"fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1\"]",
+    "id": "f4d437bfa5a88e334623507fcc859b96b3ca9071679b78c0c29de393ee3e263a",
+    "sig": "28734a006b38af0d4f14e655bf10b9a56136209ec110d28b9247a77560ed9aa0916ca9c5a26826bde09e38e341cb9b74224f6b76527757c508c5db969b683a6a"
+   }
+  ],
+  "blobs": {}
+ },
+ "asOf": 1798352420,
+ "reading": {
+  "meeting": "e8bb0216817fd875fe92ec861322527353cb7d51be751e96a27fdce0af50812e",
+  "asOf": 1798352420,
+  "notice": {
+   "convener": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+   "method": "da3117d291c98c56f89245fa1c767856f29d20240ded809d76fcaa0dfbca7d17",
+   "title": "Adopt format F for shared results?",
+   "closes": 1798352473,
+   "relations": []
+  },
+  "method": "known",
+  "unsupported": [],
+  "forming": "held",
+  "speakers": [
+   "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8",
+   "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67",
+   "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19"
+  ],
+  "gaps": [],
+  "malformed": [],
+  "notAdmitted": [],
+  "claims": [],
+  "items": {
+   "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448": {
+    "text": "at-hand",
+    "act": "proposal",
+    "author": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "amends": null,
+    "positions": {},
+    "conditional": {},
+    "objections": [],
+    "undertakings": {}
+   }
+  },
+  "scopes": {
+   "d5d58bb61d0a8c966526c7b687095e85b32952363b0794d599cd5d4a2882076c": {
+    "item": "79ab1108a7fb95ea240a41474ec20eb1b867ab855b1f02e08834b0213d50b448",
+    "rule": "two-seats",
+    "round": "1",
+    "evidence": null,
+    "closed": true,
+    "result": "satisfied",
+    "need": 2,
+    "for": 2,
+    "against": 1,
+    "settled": 0,
+    "open": 0,
+    "seats": {
+     "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8": "support",
+     "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67": "oppose",
+     "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19": "support"
+    },
+    "withoutSeat": {},
+    "notApplied": [],
+    "knownToOpener": []
+   }
+  },
+  "records": {
+   "9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48": {
+    "author": "4c9d88eb4bf16df0838bc261b26fb46788d725332281506a1754730308905e67",
+    "previous": [],
+    "listed": 4,
+    "contentRoot": "match",
+    "evidenceRoot": "match",
+    "unavailable": [],
+    "undeclared": [],
+    "leftOut": [
+     "b433b458e57d20df99fbbd4ba93f702ef29503103f78fb3f6c8198e2677ffb02",
+     "fb1510c69f85dfbbd011051ba93170da29f23c885e3093c0d915e5cf40e46be1"
+    ],
+    "knownWhenConfirmed": [],
+    "answers": {}
+   },
+   "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9": {
+    "author": "899f022333d6bb02f937ceaeae76b582023416f1f7efbba31c2064f95f304d19",
+    "previous": [],
+    "listed": 5,
+    "contentRoot": "match",
+    "evidenceRoot": "match",
+    "unavailable": [],
+    "undeclared": [],
+    "leftOut": [
+     "a0c266ba412c3ed0b79067766459b7aaae5710610106fbe4a4ab878c8de1b8c8"
+    ],
+    "knownWhenConfirmed": [],
+    "answers": {
+     "confirm": [
+      "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8"
+     ]
+    }
+   },
+   "f4d437bfa5a88e334623507fcc859b96b3ca9071679b78c0c29de393ee3e263a": {
+    "author": "10cce34b0379668e5d22151007a65cbb8a1e75b9841115248fb10a9626503ba8",
+    "previous": [
+     "9ba4d47ca3facfa39e0f4fca35f75e45d7295fae50c6728e656531660b5dec48",
+     "b9e3da1f7761e44b0a8e27e1f4e3bf785c35644416315813fa123e0a0006cfc9"
+    ],
+    "listed": 9,
+    "contentRoot": "match",
+    "evidenceRoot": "match",
+    "unavailable": [],
+    "undeclared": [],
+    "leftOut": [],
+    "knownWhenConfirmed": [],
+    "answers": {}
+   }
+  },
+  "minutes": {}
+ }
+}
