@@ -76,6 +76,9 @@ describe("SwarmMeetingEvents", () => {
       expect(ethers.toUtf8String(await h.positionTag(x("ab".repeat(32)), i, x("0c".repeat(32))))).to.equal(JSON.stringify(["stance", "ab".repeat(32), p, "0c".repeat(32)]));
     }
   });
+  it("writes numbers in decimal digits", async () => {
+    for (const n of [0n, 7n, 10n, 99n, 100n, 11155111n, 10n ** 18n, ethers.MaxUint256]) expect(await h.toDecimal(n)).to.equal(n.toString());
+  });
   it("verifies signatures as BIP-340 does", async () => {
     for (const { event: e } of events.valid) expect(await h.isSigned(x(e.pubkey), x(e.id), ...halves(e))).to.equal(true);
     const { event: e } = events.valid[0], [r, s] = halves(e), N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n, P = 2n ** 256n - 2n ** 32n - 977n, word = (n) => ethers.toBeHex(n, 32);
@@ -138,6 +141,41 @@ describe("SwarmMeetingDelegation", () => {
     expect(await h.delegated(...args)).to.equal(false);
     expect(await h.delegated(...args, { blockTag: block }), "the earlier block").to.equal(true);
     expect(await h.delegated(...args.slice(0, 5), await sign(other))).to.equal(true);
+  });
+  it("accepts the key of an account that has delegated to code (EIP-7702), and asks the code about every other signature", async () => {
+    const [funder] = await ethers.getSigners(), account = owner.connect(ethers.provider), sender = ethers.Wallet.createRandom().connect(ethers.provider), snapshot = await network.provider.send("evm_snapshot");
+    for (const to of [owner.address, sender.address]) await (await funder.sendTransaction({ to, value: ethers.parseEther("1") })).wait();
+    const claimed = [d.account, d.key, d.meetingId, d.acts, d.validUntil], byOther = await sign(other), byStranger = await sign(ethers.Wallet.createRandom());
+    const answers = async () => { const got = []; for (const s of [d.signature, byOther, byStranger]) got.push(await h.delegated(...claimed, s)); return got; };
+    const delegate = async (to) => {
+      const authorization = await account.authorize({ address: to, nonce: await account.getNonce(), chainId: d.chainId });
+      await (await sender.sendTransaction({ type: 4, to: sender.address, authorizationList: [authorization], gasLimit: 200000 })).wait();
+      expect(await ethers.provider.getCode(d.account)).to.equal(to === ethers.ZeroAddress ? "0x" : "0xef0100" + to.slice(2).toLowerCase());
+    };
+    const second = await (await ethers.getContractFactory("SecondKey")).deploy(other.address);
+    expect(await answers(), "no code").to.deep.equal([true, false, false]);
+    await delegate(await h.getAddress());
+    expect(await answers(), "code that knows nothing of signatures").to.deep.equal([true, false, false]);
+    expect(await h.delegated(d.account, d.key, d.meetingId, d.acts + 1, d.validUntil, d.signature), "more than was signed").to.equal(false);
+    await delegate(await second.getAddress());
+    expect(await answers(), "code that accepts another key").to.deep.equal([true, true, false]);
+    await delegate(ethers.ZeroAddress);
+    expect(await answers(), "delegation taken back").to.deep.equal([true, false, false]);
+    await network.provider.send("evm_revert", [snapshot]);
+  });
+  it("does not accept the key of an account with any other code", async () => {
+    const second = await (await ethers.getContractFactory("SecondKey")).deploy(other.address), code = await ethers.provider.getCode(await second.getAddress()), snapshot = await network.provider.send("evm_snapshot");
+    const claimed = [d.account, d.key, d.meetingId, d.acts, d.validUntil], byOther = await sign(other);
+    for (const [what, set, expected] of [["a contract", code, true], ["a contract of 23 bytes", "0x" + "00".repeat(23), false]]) {
+      await network.provider.send("hardhat_setCode", [d.account, set]);
+      expect(await ethers.provider.getCode(d.account), what).to.equal(set);
+      expect([await h.delegated(...claimed, d.signature), await h.delegated(...claimed, byOther)], what).to.deep.equal([false, expected]);
+    }
+    await network.provider.send("evm_revert", [snapshot]);
+    // the prefixes that can only stand for accounts, and that a contract cannot begin with
+    for (const [prefix, bytesAfter, expected] of [["ef0100", 20, true], ["ef0100", 19, false], ["ef0100", 21, false], ["ef0101", 20, false], ["ef0001", 20, false], ["", 0, false]]) {
+      expect(await h.isCodeDelegation("0x" + prefix + "11".repeat(bytesAfter)), prefix + " " + bytesAfter).to.equal(expected);
+    }
   });
   it("is false for an account that answers in another form or not at all", async () => {
     const broken = await (await ethers.getContractFactory("BrokenWallet")).deploy();
@@ -299,6 +337,17 @@ describe("SwarmMeetingRegistry", () => {
       expect(second).to.not.equal(first);
     }
   });
+  it("gives a correction the place of its own filing", async () => {
+    await (await reg.registerMethod(descriptor, "")).wait();
+    const id = await declare({ onConflict: 1, reporters: [accounts[2].address, accounts[3].address] }), m = await convene("A", id);
+    await (await m.record()).wait(); await (await reg.nominate(id, m.text, m.offset)).wait();
+    const first = await file(accounts[2], claim(m, { termsId: id })), second = await file(accounts[3], claim(m, { termsId: id, listed: 6 }));
+    expect([...(await reg.standingUnder(id))]).to.deep.equal([2n, first]);
+    const corrected = await file(accounts[2], claim(m, { termsId: id, listed: 7, corrects: first }));
+    expect([...(await reg.standingUnder(id))]).to.deep.equal([2n, second]); // whoever comes first with a report that it changes later does not stay first
+    await file(accounts[3], claim(m, { termsId: id, listed: 8, corrects: second }));
+    expect([...(await reg.standingUnder(id))]).to.deep.equal([2n, corrected]);
+  });
   it("treats reports as different if any fact in them differs, and only then", async () => {
     await (await reg.registerMethod(descriptor, "")).wait();
     const id = await declare({ reporters: [accounts[2].address, accounts[3].address] }), m = await convene("A", id);
@@ -332,54 +381,141 @@ describe("SwarmMeetingRegistry", () => {
 });
 
 describe("PilotBudget", () => {
-  it("counts only listed, signed answers of its own advisors and waits for contrary ones", async () => {
-    const [owner, relayer, reporter, payee] = await ethers.getSigners(), chainId = (await ethers.provider.getNetwork()).chainId;
-    const reg = await (await ethers.getContractFactory("SwarmMeetingRegistry")).deploy(), address = await reg.getAddress();
+  const WINDOW = 86400, POSITIONS = ["support", "no-objection", "oppose", "abstain", "withdraw"];
+  let owner, relayer, reporter, second, payee, elsewhere;
+  before(async () => { [owner, relayer, reporter, second, payee, elsewhere] = await ethers.getSigners(); });
+
+  // A budget of 1000 wei with the advisors A, B and C, of whom two have to agree, and a meeting under its terms in which
+  // B proposes a payment of 400 wei to the payee.
+  async function open({ advisors = ["A", "B", "C"], reporters = [reporter] } = {}) {
+    const chainId = (await ethers.provider.getNetwork()).chainId, reg = await (await ethers.getContractFactory("SwarmMeetingRegistry")).deploy(), address = (await reg.getAddress()).toLowerCase();
     await (await reg.registerMethod(descriptor, "")).wait();
     const r = new Room(), key = (n) => x(r.key(n)), t = await now();
-    const budget = await (await ethers.getContractFactory("PilotBudget")).deploy(address, ["A", "B", "C"].map(key), 2,
-      { matter: ethers.id("pilot"), round: 1, methodId, conveners: [key("A")], maxMeetings: 1, nominateBy: t + 1000, reporters: [reporter.address], reportBy: t + 5000, onConflict: 0 }, { value: 1000 });
-    const termsId = await budget.termsId(), tag = ["reliance", `eip155:${chainId}:${address.toLowerCase()}`, termsId.slice(2)];
+    const budget = await (await ethers.getContractFactory("PilotBudget")).deploy(address, advisors.map(key), 2, WINDOW,
+      { matter: ethers.id("pilot"), round: 1, methodId, conveners: [key("A")], maxMeetings: 1, nominateBy: t + 1000, reporters: reporters.map((a) => a.address), reportBy: t + 50 * WINDOW, onConflict: 0 }, { value: 1000 });
+    const at = (await budget.getAddress()).toLowerCase(), termsId = await budget.termsId(), tag = ["reliance", `eip155:${chainId}:${address}`, termsId.slice(2)];
+    const payTag = (to = payee.address, amount = 400, from = `eip155:${chainId}:${at}`) => ["pay", from, to.toLowerCase(), String(amount)];
     const n = r.notice("A", { method, tags: [tag] }), text = bytes(swm.serialize(n));
-    const pilot = r.say("B", "proposal", "Retry twice, as a pilot."), full = r.say("B", "amendment", "Retry twice, everywhere.", { to: pilot, tags: [["amends", pilot.id]] });
-    const s = r.scope("A", pilot, "two-seats", ["A", "B", "C", "X"]);
-    const a = { A: r.respond("A", [["stance", pilot, "support", s]]), B: r.respond("B", [["stance", pilot, "support", s]]), C: r.respond("C", [["stance", pilot, "oppose", s]]), X: r.respond("X", [["stance", pilot, "support", s]]) };
-    const change = r.respond("B", [["stance", pilot, "oppose", s]]), unlisted = r.respond("C", [["stance", pilot, "support", s]]);
-    const list = [n, pilot, full, s, ...Object.values(a), change].sort((p, q) => (p.id < q.id ? -1 : 1)), record = r.record("A", list), roots = record.tags.find((q) => q[0] === "roots");
+    const pilot = r.say("B", "proposal", "Retry twice, as a pilot. It costs 400.", { tags: [payTag()] }), s = r.scope("A", pilot, "two-seats", ["A", "B", "C", "X"]);
     await (await reg.registerMeeting(text, ...halves(n))).wait();
     await (await reg.nominate(termsId, text, offsetOf(text, JSON.stringify(tag)))).wait();
-    const answer = (e, position, item = pilot) => { const m = swm.serialize(e), i = list.findIndex((q) => q.id === e.id); return { response: bytes(m), r: halves(e)[0], s: halves(e)[1], tagOffset: Math.max(0, offsetOf(m, JSON.stringify(["stance", item.id, position, s.id]))), index: Math.max(0, i), path: i < 0 ? [] : swm.inclusionProof(swm.evidenceLeaves(list), i).map(x) }; };
-    const show = (e, position, item = pilot) => budget.connect(relayer).show(x(item.id), x(s.id), ["support", "no-objection", "oppose", "abstain", "withdraw"].indexOf(position), answer(e, position, item));
 
-    await fails(show(a.A, "support"), budget, "NoSingleReport");
-    await (await reg.connect(reporter).report({ meetingId: x(n.id), termsId, recordId: x(record.id), contentRoot: x(roots[1]), evidenceRoot: x(roots[2]), listed: list.length, minutesId: ZERO, corrects: ZERO, uri: "" })).wait();
-    const reportId = (await reg.standingUnder(termsId))[1], question = await budget.questionOf(reportId, x(pilot.id), x(s.id)), votes = () => budget.supporters(question);
+    const stand = (who, position, item = pilot, scope = s) => r.respond(who, [["stance", item, position, scope]]);
+    /** A Record of these events, and the report on it. */
+    const compile = (...events) => {
+      const list = [n, pilot, s, ...events].sort((p, q) => (p.id < q.id ? -1 : 1)), record = r.record("A", list), roots = record.tags.find((q) => q[0] === "roots");
+      return { list, facts: { meetingId: x(n.id), termsId, recordId: x(record.id), contentRoot: x(roots[1]), evidenceRoot: x(roots[2]), listed: list.length, minutesId: ZERO, corrects: ZERO, uri: "" } };
+    };
+    const file = async (from, record, corrects = ZERO) => (await event(reg.connect(from).report({ ...record.facts, corrects }), reg, "OutcomeReported")).reportId;
+    const answer = (e, position, record, item = pilot, scope = s) => {
+      const m = swm.serialize(e), i = record ? record.list.findIndex((q) => q.id === e.id) : -1;
+      return { response: bytes(m), r: halves(e)[0], s: halves(e)[1], tagOffset: Math.max(0, offsetOf(m, JSON.stringify(["stance", item.id, position, scope.id]))), index: Math.max(0, i), path: i < 0 ? [] : swm.inclusionProof(swm.evidenceLeaves(record.list), i).map(x) };
+    };
+    const show = (e, position, record, item = pilot, scope = s) => budget.connect(relayer).show(x(item.id), x(scope.id), POSITIONS.indexOf(position), answer(e, position, record, item, scope));
+    const votes = async (item = pilot, scope = s) => budget.supporters((await reg.standingUnder(termsId))[1], x(item.id), x(scope.id));
+    const spend = ({ item = pilot, tag: paid = payTag(), to = payee.address, amount = 400, by = owner, scope = s } = {}) => { const m = swm.serialize(item); return budget.connect(by).spend(bytes(m), Math.max(0, offsetOf(m, JSON.stringify(paid))), x(scope.id), to, amount); };
+    return { reg, budget, r, n, s, pilot, payTag, stand, compile, file, answer, show, votes, spend };
+  }
+  const shown = async (tx) => (await tx).wait();
 
-    await (await show(a.A, "support")).wait(); await (await show(a.A, "support")).wait();
-    expect(await votes()).to.equal(1n);
-    await fails(show(a.X, "support"), budget, "NotAnAnswer"); // a seat in the scope is not an advisor of this contract
-    await fails(show(a.C, "support"), budget, "NotAnAnswer"); // C opposed
-    await fails(show(a.B, "support", full), budget, "NotAnAnswer"); // support for the pilot is not support for the full introduction
-    await fails(show(unlisted, "support"), budget, "NotListed");
-    const forged = answer(a.B, "support"); forged.s = answer(a.A, "support").s;
-    await fails(budget.show(x(pilot.id), x(s.id), 0, forged), budget, "BadSignature");
-    await (await show(a.B, "support")).wait();
-    expect(await votes()).to.equal(2n);
-    const spend = (from) => budget.connect(from).spend(x(pilot.id), x(s.id), payee.address, 400);
-    await fails(spend(owner), budget, "NotYet"); // enough support, but the time for contrary answers has not passed
-    await fails(spend(relayer), budget, "NotTheOwner");
-    const snapshot = await network.provider.send("evm_snapshot");
-    await later(86400 + 10);
-    const before = await ethers.provider.getBalance(payee.address);
-    await (await spend(owner)).wait();
-    expect((await ethers.provider.getBalance(payee.address)) - before).to.equal(400n);
-    await fails(budget.spend(x(full.id), x(s.id), payee.address, 1), budget, "NotYet");
-    await network.provider.send("evm_revert", [snapshot]);
-    await (await show(change, "oppose")).wait(); // B contradicted itself, and somebody shows it
-    expect(await votes()).to.equal(1n);
-    await (await show(a.B, "support")).wait();
-    expect(await votes()).to.equal(1n);
-    await later(86400 + 10);
-    await fails(spend(owner), budget, "NotYet");
+  it("counts only listed, signed support of its own advisors", async () => {
+    const m = await open(), full = m.r.say("B", "amendment", "Retry twice, everywhere.", { to: m.pilot, tags: [["amends", m.pilot.id]] });
+    const [a, b, c, stranger] = [m.stand("A", "support"), m.stand("B", "support"), m.stand("C", "oppose"), m.stand("X", "support")], unlisted = m.stand("C", "support"), record = m.compile(full, a, b, c, stranger);
+    await fails(m.show(a, "support", record), m.budget, "NoSingleReport");
+    await m.file(reporter, record);
+    await shown(m.show(a, "support", record)); await shown(m.show(a, "support", record));
+    expect(await m.votes()).to.equal(1n);
+    await fails(m.show(stranger, "support", record), m.budget, "NotAnAnswer"); // a seat in the scope is not an advisor of this contract
+    await fails(m.show(c, "support", record), m.budget, "NotAnAnswer"); // C opposed
+    await fails(m.show(b, "support", record, full), m.budget, "NotAnAnswer"); // support for the pilot is not support for the full introduction
+    await fails(m.show(unlisted, "support", record), m.budget, "NotListed");
+    const forged = m.answer(b, "support", record); forged.s = m.answer(a, "support", record).s;
+    await fails(m.budget.show(x(m.pilot.id), x(m.s.id), 0, forged), m.budget, "BadSignature");
+    await shown(m.show(b, "support", record));
+    expect(await m.votes()).to.equal(2n);
+    const e = await event(m.show(b, "support", record), m.budget, "AnswerShown");
+    expect([e.proposal, e.scope, e.advisor, e.position]).to.deep.equal([x(m.pilot.id), x(m.s.id), x(b.pubkey), 0n]);
+  });
+  it("takes any other answer of an advisor on its signature alone, also one that the report leaves out", async () => {
+    const m = await open(), a = m.stand("A", "support"), b = m.stand("B", "support"), record = m.compile(a, b);
+    await m.file(reporter, record);
+    for (const e of [a, b]) await shown(m.show(e, "support", record));
+    await later(WINDOW + 10);
+    for (const position of POSITIONS.slice(1)) {
+      const snapshot = await network.provider.send("evm_snapshot"), change = m.stand("B", position); // signed after the report, or left out of it
+      const forged = m.answer(change, position); forged.r = m.answer(b, "support").r;
+      await fails(m.budget.show(x(m.pilot.id), x(m.s.id), POSITIONS.indexOf(position), forged), m.budget, "BadSignature");
+      await shown(m.show(change, position));
+      expect(await m.votes(), position).to.equal(1n);
+      await fails(m.spend(), m.budget, "NotYet");
+      await shown(m.show(b, "support", record)); // showing the support again does not bring it back
+      expect(await m.votes(), position).to.equal(1n);
+      await network.provider.send("evm_revert", [snapshot]);
+    }
+    await fails(m.show(m.stand("X", "oppose"), "oppose"), m.budget, "NotAnAnswer"); // only advisors can stand in the way
+    const other = m.r.say("B", "proposal", "Something else."), scope = m.r.scope("A", other, "two-seats", ["A", "B", "C"]);
+    await shown(m.show(m.stand("B", "oppose", other, scope), "oppose", null, other, scope));
+    expect(await m.votes(), "an answer on another proposal").to.equal(2n);
+    await shown(m.spend());
+  });
+  it("can be shown other answers before there is a report and while reports differ, and keeps them", async () => {
+    const m = await open({ reporters: [reporter, second] }), a = m.stand("A", "support"), b = m.stand("B", "support"), c = m.stand("C", "support"), no = m.stand("C", "withdraw"), change = m.stand("B", "oppose");
+    await shown(m.show(no, "withdraw")); // nothing has been reported yet
+    const one = m.compile(a, b, c), two = m.compile(a, b);
+    await m.file(reporter, one);
+    const wrong = await m.file(second, two);
+    await fails(m.show(a, "support", one), m.budget, "NoSingleReport");
+    await shown(m.show(change, "oppose"));
+    // the reports agree again after more than the waiting time: whoever objects has had the time to show it
+    await later(WINDOW + 10);
+    await m.file(second, one, wrong);
+    for (const e of [a, b, c]) await shown(m.show(e, "support", one));
+    expect(await m.votes()).to.equal(1n);
+    await fails(m.spend(), m.budget, "NotYet");
+  });
+  it("pays what the proposal says, to whom it says, and once", async () => {
+    const m = await open(), foreign = "eip155:1:" + (await m.budget.getAddress()).toLowerCase(), other = "eip155:31337:" + elsewhere.address.toLowerCase();
+    const loose = m.r.say("B", "proposal", "Pay 400 to the payee.", { tags: [m.payTag(payee.address, 400, foreign), m.payTag(payee.address, 400, other)] }), scope = m.r.scope("A", loose, "two-seats", ["A", "B", "C"]);
+    const [a, b, p, q] = [m.stand("A", "support"), m.stand("B", "support"), m.stand("A", "support", loose, scope), m.stand("B", "support", loose, scope)], record = m.compile(loose, scope, a, b, p, q), id = await m.file(reporter, record);
+    for (const e of [a, b]) await shown(m.show(e, "support", record));
+    for (const e of [p, q]) await shown(m.show(e, "support", record, loose, scope));
+    expect([await m.votes(), await m.votes(loose, scope)]).to.deep.equal([2n, 2n]);
+    await later(WINDOW + 10);
+    await fails(m.spend({ to: elsewhere.address }), m.budget, "NotInTheProposal");
+    await fails(m.spend({ amount: 401 }), m.budget, "NotInTheProposal");
+    await fails(m.spend({ amount: 40 }), m.budget, "NotInTheProposal");
+    for (const from of [foreign, other]) await fails(m.spend({ item: loose, scope, tag: m.payTag(payee.address, 400, from) }), m.budget, "NotInTheProposal"); // a payment by a contract on another chain, or by another contract
+    const before = await ethers.provider.getBalance(payee.address), e = await event(m.spend(), m.budget, "Paid");
+    expect([e.proposal, e.to, e.amount, (await ethers.provider.getBalance(payee.address)) - before]).to.deep.equal([x(m.pilot.id), payee.address, 400n, 400n]);
+    await fails(m.spend(), m.budget, "AlreadyPaid");
+    const again = m.compile(loose, scope, a, b, p, q, m.stand("C", "abstain"));
+    await m.file(reporter, again, id); // a corrected report makes no second payment
+    for (const v of [a, b]) await shown(m.show(v, "support", again));
+    await later(WINDOW + 10);
+    expect(await m.votes()).to.equal(2n);
+    await fails(m.spend(), m.budget, "AlreadyPaid");
+  });
+  it("waits after the report and after each correction, and pays only for its owner", async () => {
+    const m = await open(), a = m.stand("A", "support"), b = m.stand("B", "support"), record = m.compile(a, b), id = await m.file(reporter, record);
+    for (const e of [a, b]) await shown(m.show(e, "support", record));
+    await fails(m.spend(), m.budget, "NotYet"); // enough support, but the time for other answers has not passed
+    await later(WINDOW + 10);
+    await fails(m.spend({ by: relayer }), m.budget, "NotTheOwner");
+    const better = m.compile(a, b, m.stand("C", "oppose"));
+    await m.file(reporter, better, id);
+    expect(await m.votes(), "support belongs to the report that lists it").to.equal(0n);
+    await fails(m.show(a, "support", record), m.budget, "NotListed");
+    for (const e of [a, b]) await shown(m.show(e, "support", better));
+    await fails(m.spend(), m.budget, "NotYet");
+    await later(WINDOW + 10);
+    await shown(m.spend());
+  });
+  it("counts an advisor that is named twice once", async () => {
+    const m = await open({ advisors: ["A", "A", "B"] }), a = m.stand("A", "support"), b = m.stand("B", "support"), record = m.compile(a, b);
+    await m.file(reporter, record);
+    await shown(m.show(a, "support", record));
+    expect(await m.votes()).to.equal(1n);
+    await shown(m.show(b, "support", record));
+    expect(await m.votes()).to.equal(2n);
   });
 });

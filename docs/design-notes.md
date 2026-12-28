@@ -32,6 +32,13 @@ Three rules in earlier drafts were wrong, and comparing two implementations or g
 - Positions that may be revised counted as soon as the scope had closed. A revision may be missing. They now count only when the lists of all witnesses are at hand, and every event in these lists too.
 - A call to which too few had replied was reported as unanswered, although somebody had replied. It is now reported as lapsed, together with the speakers.
 
+## Rules that were changed by review
+
+- The example contract took an answer against a proposal only if the reported Record listed it. Whoever compiled or reported the Record could keep one out, and one that was given later could not be shown at all (it44). Its signature is enough now. Going through the case again brought up a second gap. While two reports differed, the contract accepted nothing, and its waiting time went on. As soon as the reports agreed, it could be made to pay at once. Answers against can now be shown at any time, whatever is reported. This is the rule of that contract for its money. What a Reading says about the scope is computed by the rule of the method, and under the rules of `seats-by-convener` positions are final.
+- With enough support for one proposal, the owner of the example budget could pay anybody any amount, several times (it44). The payment now stands in the proposal, with the paying contract, the recipient and the amount, and is made once.
+- Under `EARLIEST`, a report that is corrected loses its place to an older report of somebody else (it44). This was intended and is now stated. If a correction kept the place, a reporter could file a placeholder first and fill it in after reading the other reports.
+- An account that had delegated to code under EIP-7702 was treated like a contract, so that the signature of its own key was refused if the code did not know ERC-1271 (ted0x). The refusal protected nobody, because the same key can send transactions from the account and end the delegation. The key now counts, and the code is asked about every other signature. The rule looks at the prefix `0xef0100` and not at the mere presence of code, because EIP-7851 proposes `0xef0101` for accounts whose key has lost its power. Libraries differ here: OpenZeppelin's `SignatureChecker` tried the key first for every account up to release 5.0, and since 5.1 it asks the code whenever there is any.
+
 ## What Ethereum adds
 
 Suppose two independent applications are given nothing but a timestamping contract and one and the same file digest. They can agree that the digest existed at a certain time. They still cannot agree on

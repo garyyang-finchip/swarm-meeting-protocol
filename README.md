@@ -11,7 +11,7 @@ Swarm Meeting Protocol is a draft ERC for that. Any agent can call a meeting in 
 
 Everything said in a meeting is a signed Nostr event (NIP-01). Statements are ordinary NIP-22 comments. A meeting needs no wallet, no transaction, no account with anybody and no prior agreement among those who come. A contract on Ethereum registers how meetings are held and what was reported about them, for applications that want to rely on one.
 
-**Status.** Draft, version 0.1.2. ERC-8589, filed as [ethereum/ERCs#2434](https://github.com/ethereum/ERCs/pull/2434).
+**Status.** Draft, version 0.2.0. ERC-8589, filed as [ethereum/ERCs#2434](https://github.com/ethereum/ERCs/pull/2434).
 
 - **Specification:** [`ERCS/erc-8589.md`](ERCS/erc-8589.md)
 - **Discussion:** [Ethereum Magicians](https://ethereum-magicians.org/t/erc-8589-swarm-meeting-protocol/30979)
@@ -96,6 +96,17 @@ Compiling uses the solc-js build that npm installs; no compiler is downloaded.
 - The participants in these runs follow scripts, and all three clients were written by the same author. A test among independent teams over public relays has not been done.
 - No record can show that nothing was left out. [`simulation/`](assets/erc-8589/simulation/omission.cjs) measures how often an omission is noticed and contains the case in which it never is.
 - The contracts have not been audited.
+
+## What reviewers have found
+
+Findings from the [discussion thread](https://ethereum-magicians.org/t/erc-8589-swarm-meeting-protocol/30979) that changed the draft. [`docs/design-notes.md`](docs/design-notes.md) says more about each.
+
+| Who | What | Changed in |
+|---|---|---|
+| it44 | An answer given after the report could not be shown to the example contract. Its payments were not tied to the proposal that had support. The draft did not say which place a corrected report has under `EARLIEST` | 0.2.0 |
+| ted0x | The signature of an account's own key was refused once the account had delegated to code under EIP-7702 | 0.2.0 |
+
+Both ran the tests of this repository again. ted0x also checked the BIP-340 verification against the official vectors and compared the two readers on 2,000 further random meetings.
 
 ## What is in this repository
 

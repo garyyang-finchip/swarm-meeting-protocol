@@ -19,6 +19,10 @@ contract Harness {
         return SwarmMeetingEvents.positionTag(item, p, scope);
     }
 
+    function toDecimal(uint256 value) external pure returns (string memory) {
+        return string(SwarmMeetingEvents.toDecimal(value));
+    }
+
     function isSigned(bytes32 key, bytes32 id, bytes32 r, bytes32 s) external view returns (bool) {
         return SwarmMeetingEvents.isSigned(key, id, r, s);
     }
@@ -43,6 +47,10 @@ contract Harness {
         return SwarmMeetingDelegation.isSignedBy(account, key, meetingId, acts, until, sig);
     }
 
+    function isCodeDelegation(bytes calldata code) external pure returns (bool) {
+        return SwarmMeetingDelegation.isCodeDelegation(code);
+    }
+
     function interfaceId() external pure returns (bytes4) {
         return type(ISwarmMeetingRegistry).interfaceId;
     }
@@ -63,6 +71,21 @@ contract Wallet {
     function isValidSignature(bytes32 hash, bytes calldata sig) external view returns (bytes4) {
         (bytes32 r, bytes32 s) = abi.decode(sig[:64], (bytes32, bytes32));
         return ecrecover(hash, uint8(sig[64]), r, s) == owner ? bytes4(0x1626ba7e) : bytes4(0xffffffff);
+    }
+}
+
+/// Code to which an account can delegate and which accepts the signatures of one other key. The key is part of the code,
+/// so it is also there when the code runs in the account.
+contract SecondKey {
+    address private immutable key;
+
+    constructor(address key_) {
+        key = key_;
+    }
+
+    function isValidSignature(bytes32 hash, bytes calldata sig) external view returns (bytes4) {
+        (bytes32 r, bytes32 s) = abi.decode(sig[:64], (bytes32, bytes32));
+        return ecrecover(hash, uint8(sig[64]), r, s) == key ? bytes4(0x1626ba7e) : bytes4(0xffffffff);
     }
 }
 

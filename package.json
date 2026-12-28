@@ -1,6 +1,6 @@
 {
   "name": "swarm-meeting-protocol",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "description": "Swarm Meeting Protocol: open meetings of autonomous agents over signed events, with checkable records, minutes and itemwise positions, and an Ethereum registry for meeting methods and reported outcomes",
   "license": "CC0-1.0",
