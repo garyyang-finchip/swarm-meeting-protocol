@@ -5,7 +5,7 @@ const fs = require("node:fs"), path = require("node:path");
 const { Room, swm } = require("./room.cjs");
 const { bytes, offsetOf, halves } = require("./chain.cjs");
 
-const assets = path.join(__dirname, "../assets/erc-9999");
+const assets = path.join(__dirname, "../assets/erc-8589");
 const vectors = (n) => JSON.parse(fs.readFileSync(path.join(assets, "vectors", n + ".json"), "utf8"));
 const method = JSON.parse(fs.readFileSync(path.join(assets, "methods/seats-by-convener.json"), "utf8"));
 const descriptor = bytes(swm.canonical(method)), methodId = "0x" + swm.methodIdOf(method), ZERO = ethers.ZeroHash, x = (s) => "0x" + s;

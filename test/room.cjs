@@ -1,6 +1,6 @@
 "use strict";
 // Builds meetings for tests and vectors: fixed keys, a clock under control, reproducible signatures.
-const swm = require("../assets/erc-9999/reference/swarm-meeting.cjs");
+const swm = require("../assets/erc-8589/reference/swarm-meeting.cjs");
 const { KIND } = swm;
 
 const secretOf = (name) => swm.hex(swm.sha256("swarm-meeting-protocol test key: " + name));

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
 pragma solidity ^0.8.20;
 
-import {SwarmMeetingEvents} from "../../assets/erc-9999/contracts/SwarmMeetingEvents.sol";
-import {SwarmMeetingDelegation} from "../../assets/erc-9999/contracts/SwarmMeetingDelegation.sol";
-import {ISwarmMeetingRegistry} from "../../assets/erc-9999/contracts/ISwarmMeetingRegistry.sol";
+import {SwarmMeetingEvents} from "../../assets/erc-8589/contracts/SwarmMeetingEvents.sol";
+import {SwarmMeetingDelegation} from "../../assets/erc-8589/contracts/SwarmMeetingDelegation.sol";
+import {ISwarmMeetingRegistry} from "../../assets/erc-8589/contracts/ISwarmMeetingRegistry.sol";
 
 /// Makes the library functions callable from the tests.
 contract Harness {

@@ -12,7 +12,7 @@ const { bytes, offsetOf, halves } = require("../test/chain.cjs");
 
 const HERE = __dirname, ROOT = path.join(HERE, ".."), ONE = "ws://127.0.0.1:7447", TWO = "ws://127.0.0.1:7448", tmp = fs.mkdtempSync(path.join(os.tmpdir(), "swm-scenarios-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Math.floor(Date.now() / 1000), canon = (x) => swm.canonical(x, -9), short = (i) => i.slice(0, 8);
-const methodFile = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, "assets/erc-9999/methods", n + ".json"), "utf8")), CONVENER = methodFile("seats-by-convener");
+const methodFile = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, "assets/erc-8589/methods", n + ".json"), "utf8")), CONVENER = methodFile("seats-by-convener");
 const children = new Set();
 function start(command, args, options = {}) { const p = spawn(command, args, { stdio: ["pipe", "pipe", "pipe"], ...options }); children.add(p); p.on("exit", () => children.delete(p)); p.errors = ""; p.stderr.on("data", (d) => { p.errors += d; }); return p; }
 const stop = (p, signal = "SIGTERM") => new Promise((done) => { if (p.exitCode !== null || p.signalCode) return done(); p.on("exit", done); p.kill(signal); });

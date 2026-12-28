@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const { relays, topic, bundles = [] } = JSON.parse(process.argv[2]);
 
 (async () => {
-  const net = new Relays(relays), connected = await net.open(), dir = path.join(__dirname, "../assets/erc-9999/methods"), found = [];
+  const net = new Relays(relays), connected = await net.open(), dir = path.join(__dirname, "../assets/erc-8589/methods"), found = [];
   const methods = new Map(fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))).map((m) => [swm.methodIdOf(m), m]));
   const notices = new Map((await net.fetch({ kinds: [swm.KIND.NOTICE], "#t": [topic] })).map(({ event }) => [event.id, event]));
   for (const notice of notices.values()) {

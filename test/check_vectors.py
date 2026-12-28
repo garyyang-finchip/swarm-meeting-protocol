@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "erc-9999")
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "erc-8589")
 sys.path.insert(0, os.path.join(ASSETS, "reference"))
 import swarm_meeting as sm  # noqa: E402
 

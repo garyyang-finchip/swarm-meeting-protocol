@@ -1,5 +1,5 @@
 "use strict";
-// Writes assets/erc-9999/vectors/registry.json. Run with: npx hardhat run scripts/make-registry-vectors.cjs
+// Writes assets/erc-8589/vectors/registry.json. Run with: npx hardhat run scripts/make-registry-vectors.cjs
 const fs = require("node:fs"), path = require("node:path");
 const { ethers } = require("hardhat");
 const { Room, swm } = require("../test/room.cjs");
@@ -10,7 +10,7 @@ async function main() {
   const registry = await (await ethers.getContractFactory("SwarmMeetingRegistry", deployer)).deploy();
   const harness = await (await ethers.getContractFactory("Harness")).deploy();
   const { chainId } = await ethers.provider.getNetwork(), address = await registry.getAddress();
-  const method = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-9999/methods/seats-by-convener.json"), "utf8"));
+  const method = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-8589/methods/seats-by-convener.json"), "utf8"));
 
   // terms are identified by chain, registry, relying party and a counter that starts at 0
   const termsId = ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(["uint256", "address", "address", "uint256"], [chainId, address, relying.address, 0]));
@@ -39,7 +39,7 @@ async function main() {
     delegation: { account: wallet.address, chainId: Number(chainId), ...message, domainSeparator: ethers.TypedDataEncoder.hashDomain(domain), structHash: ethers.TypedDataEncoder.hashStruct("Delegation", types, message), digest: ethers.TypedDataEncoder.hash(domain, types, message), signature,
       tag: ["as", `eip155:${chainId}:${wallet.address.toLowerCase()}`, String(acts), String(validUntil), notice.id, signature] },
   };
-  fs.writeFileSync(path.join(__dirname, "../assets/erc-9999/vectors/registry.json"), JSON.stringify(out, null, 2) + "\n");
+  fs.writeFileSync(path.join(__dirname, "../assets/erc-8589/vectors/registry.json"), JSON.stringify(out, null, 2) + "\n");
   console.log("registry.json", out.interfaceId, out.registry);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

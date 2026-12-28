@@ -64,7 +64,7 @@ def main():
     say(walks=walks, found=notice and notice["id"])
     if notice is None:
         return
-    methods = [json.load(open(os.path.join(HERE, "../assets/erc-9999/methods", f), encoding="utf-8")) for f in os.listdir(os.path.join(HERE, "../assets/erc-9999/methods"))]
+    methods = [json.load(open(os.path.join(HERE, "../assets/erc-8589/methods", f), encoding="utf-8")) for f in os.listdir(os.path.join(HERE, "../assets/erc-8589/methods"))]
     known = {swm.method_id(m): m for m in methods}
     me = Participant([swm.value(t) for t in swm.tags(notice, "relay")], method=known.get(notice["tags"][0][2]))
     say(key=me.key, connected=[u for u, r in me.relays.items() if r.alive])

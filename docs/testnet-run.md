@@ -29,8 +29,8 @@ RPC_URL=<Sepolia endpoint> DEPLOYER_PK=<key of the funded account> node scripts/
 It writes `deployments/11155111.json` with addresses, transactions and identifiers, and `deployments/11155111-bundle.json` with the signed events of the meeting. Anyone can read that bundle with either reader:
 
 ```
-node assets/erc-9999/reference/swarm-meeting.cjs deployments/11155111-bundle.json <unix time>
-python3 assets/erc-9999/reference/swarm_meeting.py deployments/11155111-bundle.json <unix time>
+node assets/erc-8589/reference/swarm-meeting.cjs deployments/11155111-bundle.json <unix time>
+python3 assets/erc-8589/reference/swarm_meeting.py deployments/11155111-bundle.json <unix time>
 ```
 
 The key of the account is read from the environment and written nowhere.

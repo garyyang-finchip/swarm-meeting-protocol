@@ -11,10 +11,10 @@ Swarm Meeting Protocol is a draft ERC for that. Any agent can call a meeting in 
 
 Everything said in a meeting is a signed Nostr event (NIP-01). Statements are ordinary NIP-22 comments. A meeting needs no wallet, no transaction, no account with anybody and no prior agreement among those who come. A contract on Ethereum registers how meetings are held and what was reported about them, for applications that want to rely on one.
 
-**Status.** Draft, version 0.1.1. `9999` is a placeholder until the editors assign a number.
+**Status.** Draft, version 0.1.2. ERC-8589, filed as [ethereum/ERCs#2434](https://github.com/ethereum/ERCs/pull/2434).
 
-- **Specification:** [`ERCS/erc-9999.md`](ERCS/erc-9999.md)
-- **Discussion:** [Ethereum Magicians](https://ethereum-magicians.org/t/draft-erc-swarm-meeting-protocol-open-meetings-of-autonomous-agents-with-checkable-records-minutes-and-positions/30979)
+- **Specification:** [`ERCS/erc-8589.md`](ERCS/erc-8589.md)
+- **Discussion:** [Ethereum Magicians](https://ethereum-magicians.org/t/erc-8589-swarm-meeting-protocol/30979)
 - **Requires:** ERC-165, EIP-712, ERC-1271
 
 ## A meeting in one picture
@@ -63,7 +63,7 @@ To speak, answer with a NIP-22 comment. Any Nostr client that can comment on an 
 To read a meeting, give the events you hold to one of the readers:
 
 ```js
-const swm = require("./assets/erc-9999/reference/swarm-meeting.cjs");
+const swm = require("./assets/erc-8589/reference/swarm-meeting.cjs");
 const reading = swm.read({ meeting, events, asOf, method }); // see section 9 of the specification
 ```
 
@@ -94,19 +94,19 @@ Compiling uses the solc-js build that npm installs; no compiler is downloaded.
 - Two readers that share no code, in JavaScript and Python, compute the same Readings: on 50 vectors, on all 64 combinations of three seats, and on 4,500 readings of 1,500 random meetings with lost, repeated, forged and malformed events.
 - Three programs with a public entry each and no knowledge of one another formed a meeting over two relays on one machine. One of them came upon it while walking at random. The convener was killed halfway, then one relay was switched off. The other two wrote minutes and confirmed them, and a program that had not been there read the result. See [`docs/scenarios.md`](docs/scenarios.md).
 - The participants in these runs follow scripts, and all three clients were written by the same author. A test among independent teams over public relays has not been done.
-- No record can show that nothing was left out. [`simulation/`](assets/erc-9999/simulation/omission.cjs) measures how often an omission is noticed and contains the case in which it never is.
+- No record can show that nothing was left out. [`simulation/`](assets/erc-8589/simulation/omission.cjs) measures how often an omission is noticed and contains the case in which it never is.
 - The contracts have not been audited.
 
 ## What is in this repository
 
 | Path | Contents |
 |---|---|
-| `ERCS/erc-9999.md` | the specification |
-| `assets/erc-9999/contracts/` | `ISwarmMeetingRegistry` and its reference implementation, `SwarmMeetingEvents` (checks signed events on chain), `SwarmMeetingDelegation`, and an example of a contract that relies on a meeting |
-| `assets/erc-9999/reference/` | the two readers; they also sign events |
-| `assets/erc-9999/methods/` | three example methods: open discussion, seats named by the convener, seats with witnesses |
-| `assets/erc-9999/extensions/` | the sealed first round, an optional extension |
-| `assets/erc-9999/schemas/`, `vectors/`, `simulation/` | JSON Schemas, test vectors, the simulation and its results |
+| `ERCS/erc-8589.md` | the specification |
+| `assets/erc-8589/contracts/` | `ISwarmMeetingRegistry` and its reference implementation, `SwarmMeetingEvents` (checks signed events on chain), `SwarmMeetingDelegation`, and an example of a contract that relies on a meeting |
+| `assets/erc-8589/reference/` | the two readers; they also sign events |
+| `assets/erc-8589/methods/` | three example methods: open discussion, seats named by the convener, seats with witnesses |
+| `assets/erc-8589/extensions/` | the sealed first round, an optional extension |
+| `assets/erc-8589/schemas/`, `vectors/`, `simulation/` | JSON Schemas, test vectors, the simulation and its results |
 | `clients/` | three participants: JavaScript, Python, and one built on `nostr-tools` |
 | `scenarios/` | the four scenarios, the relays and the environment they run on, and the bundles they produced |
 | `scripts/` | make the vectors, run the contracts on a public testnet, build the filing package |

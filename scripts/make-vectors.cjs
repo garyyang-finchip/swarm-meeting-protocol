@@ -1,11 +1,11 @@
 "use strict";
-// Writes assets/erc-9999/vectors/{events,roots,readings}.json. Every value is reproducible: keys, times and
+// Writes assets/erc-8589/vectors/{events,roots,readings}.json. Every value is reproducible: keys, times and
 // signatures are fixed. registry.json is written by make-registry-vectors.cjs, because it needs a chain.
 const fs = require("node:fs"), path = require("node:path");
 const { Room, secretOf, swm } = require("../test/room.cjs");
 
-const OUT = path.join(__dirname, "../assets/erc-9999/vectors");
-const methodFile = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-9999/methods", n + ".json"), "utf8"));
+const OUT = path.join(__dirname, "../assets/erc-8589/vectors");
+const methodFile = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-8589/methods", n + ".json"), "utf8"));
 const OPEN = methodFile("open-discussion"), CONVENER = methodFile("seats-by-convener"), WITNESS = methodFile("seats-with-witness");
 const write = (name, value) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, name), value); console.log(name, value.length, "bytes"); };
 // one line per event, case or proof keeps the files readable and small

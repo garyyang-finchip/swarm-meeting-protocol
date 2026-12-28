@@ -3,7 +3,7 @@ const { expect } = require("chai");
 const fs = require("node:fs"), path = require("node:path"), nostr = require("nostr-tools/pure");
 const { swm } = require("./room.cjs");
 const schemas = require("./schemas.cjs");
-const assets = path.join(__dirname, "../assets/erc-9999");
+const assets = path.join(__dirname, "../assets/erc-8589");
 const vectors = (n) => JSON.parse(fs.readFileSync(path.join(assets, "vectors", n + ".json"), "utf8"));
 
 /** Checks an inclusion proof as section 2.1.3.2 of RFC 9162 describes it, apart from the code that made it. */

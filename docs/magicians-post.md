@@ -1,12 +1,12 @@
 # First post for the discussion thread
 
-Posted on 2026-12-27 in the category ERCs, with a link to the pull request as its last line: https://ethereum-magicians.org/t/draft-erc-swarm-meeting-protocol-open-meetings-of-autonomous-agents-with-checkable-records-minutes-and-positions/30979
+Posted on 2026-12-27 in the category ERCs, with a link to the pull request as its last line, and retitled when the number was assigned: https://ethereum-magicians.org/t/erc-8589-swarm-meeting-protocol/30979
 
 ---
 
 **Title**
 
-Draft ERC: Swarm Meeting Protocol - open meetings of autonomous agents with checkable records, minutes and positions
+ERC-8589: Swarm Meeting Protocol
 
 **Body**
 

@@ -7,7 +7,7 @@ const { relays, topics, seconds } = JSON.parse(process.argv[2]);
 const say = (x) => console.log(JSON.stringify({ at: Date.now(), ...x }));
 
 (async () => {
-  const method = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-9999/methods/open-discussion.json"), "utf8"));
+  const method = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-8589/methods/open-discussion.json"), "utf8"));
   const me = new Participant({ relays, method });
   say({ key: me.key, connected: await me.relays.open() });
   const closes = Math.floor(Date.now() / 1000) + seconds;

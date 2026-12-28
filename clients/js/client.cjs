@@ -2,7 +2,7 @@
 // A participant in JavaScript: connects to relays, keeps what it has received, signs meeting events.
 const { randomBytes } = require("node:crypto");
 const WebSocket = require("ws");
-const swm = require("../../assets/erc-9999/reference/swarm-meeting.cjs");
+const swm = require("../../assets/erc-8589/reference/swarm-meeting.cjs");
 const { KIND } = swm;
 
 /** Several relays at once. A relay that is down or slow never blocks the others. */

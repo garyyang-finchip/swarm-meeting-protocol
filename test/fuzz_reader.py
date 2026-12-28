@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "erc-9999", "reference"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "erc-8589", "reference"))
 import swarm_meeting as sm  # noqa: E402
 
 sm.verify = functools.lru_cache(maxsize=None)(sm.verify)  # every case is read three times

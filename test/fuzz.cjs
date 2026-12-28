@@ -11,7 +11,7 @@ function generator(seed) { // mulberry32
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const examples = ["open-discussion", "seats-by-convener", "seats-with-witness"].map((n) => JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-9999/methods", n + ".json"))));
+const examples = ["open-discussion", "seats-by-convener", "seats-with-witness"].map((n) => JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/erc-8589/methods", n + ".json"))));
 
 function makeMethod(rnd, pick, chance) {
   if (chance(0.25)) return pick(examples);

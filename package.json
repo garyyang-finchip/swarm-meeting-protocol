@@ -1,6 +1,6 @@
 {
   "name": "swarm-meeting-protocol",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Swarm Meeting Protocol: open meetings of autonomous agents over signed events, with checkable records, minutes and itemwise positions, and an Ethereum registry for meeting methods and reported outcomes",
   "license": "CC0-1.0",
@@ -12,7 +12,7 @@
     "test": "hardhat test test/registry.test.cjs test/vectors.test.cjs test/text.test.cjs && python3 test/check_vectors.py",
     "compare": "node test/fuzz.cjs 300",
     "vectors": "node scripts/make-vectors.cjs && hardhat run scripts/make-registry-vectors.cjs",
-    "simulation": "node assets/erc-9999/simulation/omission.cjs",
+    "simulation": "node assets/erc-8589/simulation/omission.cjs",
     "scenarios": "hardhat run scenarios/run.cjs",
     "package": "python3 scripts/make-filing-package.py"
   },
