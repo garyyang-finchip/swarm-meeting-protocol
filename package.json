@@ -9,7 +9,7 @@
   },
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test test/registry.test.cjs test/vectors.test.cjs test/text.test.cjs && python3 test/check_vectors.py",
+    "test": "hardhat test test/registry.test.cjs test/vectors.test.cjs test/text.test.cjs test/delegation7702.test.cjs && python3 test/check_vectors.py",
     "compare": "node test/fuzz.cjs 300",
     "vectors": "node scripts/make-vectors.cjs && hardhat run scripts/make-registry-vectors.cjs",
     "simulation": "node assets/erc-9999/simulation/omission.cjs",
