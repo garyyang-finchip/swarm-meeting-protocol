@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 on Sepolia (2026-12-29)
+
+Specification, contracts, readers and vectors are unchanged.
+
+- `deployments/` has the run of version 0.2.0 on Sepolia, and `docs/testnet-run.md` describes it.
+- `scripts/check-evidence.cjs` compares that run with the chain. It needs no key.
+- `scripts/sepolia-evidence.cjs` also shows an answer against before there is a report, and has a contract check a claim to speak for an account that has delegated to code.
+
 ## 0.2.0 (2026-12-29)
 
 Changes after the first reviews in the discussion thread, by it44 and ted0x.

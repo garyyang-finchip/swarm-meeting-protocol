@@ -1,0 +1,606 @@
+{
+ "swarmMeetingBundle": "1",
+ "meeting": "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+ "method": {
+  "swarmMeetingMethod": "1",
+  "name": "seats-by-convener",
+  "description": "Anyone may speak. The convener may open a scope on an item version. Positions given in a scope are final. Deadlines rest on the times that respondents wrote themselves.",
+  "participation": "open",
+  "scopes": "convener",
+  "rules": [
+   {
+    "id": "two-seats",
+    "type": "threshold",
+    "need": {
+     "seats": 2
+    },
+    "counts": [
+     "support"
+    ],
+    "blockedBy": null,
+    "revisable": false,
+    "cutoff": "claimed"
+   },
+   {
+    "id": "two-thirds",
+    "type": "threshold",
+    "need": {
+     "share": [
+      2,
+      3
+     ]
+    },
+    "counts": [
+     "support"
+    ],
+    "blockedBy": null,
+    "revisable": false,
+    "cutoff": "claimed"
+   },
+   {
+    "id": "no-seat-against",
+    "type": "threshold",
+    "need": {
+     "above": [
+      1,
+      2
+     ]
+    },
+    "counts": [
+     "support",
+     "no-objection"
+    ],
+    "blockedBy": 1,
+    "revisable": false,
+    "cutoff": "claimed"
+   }
+  ],
+  "extensions": []
+ },
+ "events": [
+  {
+   "id": "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9910,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1",
+     "da3117d291c98c56f89245fa1c767856f29d20240ded809d76fcaa0dfbca7d17"
+    ],
+    [
+     "title",
+     "Introduce the table splitter?"
+    ],
+    [
+     "t",
+     "agent-skills"
+    ],
+    [
+     "closes",
+     "1798504494"
+    ],
+    [
+     "relay",
+     "wss://relay.example"
+    ],
+    [
+     "reliance",
+     "eip155:11155111:0x04330387f183be2ea876096b336ea3a33d4d749d",
+     "e0156a35e730ffc19ed0cf2f8f3fa9b1f5cb4e6ccc4a9e9fe9e971f3b2cfc35d"
+    ]
+   ],
+   "content": "Evidence run for the reference registry.",
+   "sig": "44dd14b2d4d9fab9b07c582a08c9997137f8b49a4cbc81ec3324ee7e7290c8dd25a151ae09cc0c2efafb86dc355626da5ef41dc543da261bd34bd01f3162ba3b"
+  },
+  {
+   "id": "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53",
+   "pubkey": "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f",
+   "created_at": 1798500894,
+   "kind": 1111,
+   "tags": [
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "K",
+     "9910"
+    ],
+    [
+     "P",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "e",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "k",
+     "9910"
+    ],
+    [
+     "p",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "act",
+     "proposal"
+    ],
+    [
+     "pay",
+     "eip155:11155111:0xc1de6421ac135c177e78bf9058d92b0bed5055c4",
+     "0x59e84cbb2da74939835e20893a58479b29a04d66",
+     "400"
+    ]
+   ],
+   "content": "Introduce the splitter as a pilot in one repository, for 400 wei.",
+   "sig": "a4cdfc39bf438653774815d9354d9d9e114398447c000a757072a196945d8fc9baa15a5ba6006739f6c79fb2e58361a885b448e2e8d215cdda95c1614e6a0d5a"
+  },
+  {
+   "id": "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2",
+   "pubkey": "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f",
+   "created_at": 1798500894,
+   "kind": 1111,
+   "tags": [
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53"
+    ],
+    [
+     "K",
+     "9910"
+    ],
+    [
+     "P",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "e",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "k",
+     "9910"
+    ],
+    [
+     "p",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "act",
+     "proposal"
+    ],
+    [
+     "pay",
+     "eip155:11155111:0xc1de6421ac135c177e78bf9058d92b0bed5055c4",
+     "0x59e84cbb2da74939835e20893a58479b29a04d66",
+     "300"
+    ]
+   ],
+   "content": "Have the splitter reviewed as well, for 300 wei.",
+   "sig": "516eb77c6af2eede8b5daada528405a9970944033a516e40fd5fa294dba8dc3b0789c34a53c4e1a9d2d65f25fac1bcd548fdfc5e3beb2a61fb6fc243fc68860e"
+  },
+  {
+   "id": "d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6",
+   "pubkey": "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f",
+   "created_at": 1798500894,
+   "kind": 1111,
+   "tags": [
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2"
+    ],
+    [
+     "K",
+     "9910"
+    ],
+    [
+     "P",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "e",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "k",
+     "9910"
+    ],
+    [
+     "p",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "act",
+     "action"
+    ]
+   ],
+   "content": "Measure the failure rate again after two weeks.",
+   "sig": "f6667162df3d8b380482b9ff375f86cbd0a00eb7d107e47b7ff8027398bf9f1a8ba374644d98d23c7dbc4df08be9d70bac8e304cc6e9f780d98ce035928896ea"
+  },
+  {
+   "id": "bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9911,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b"
+    ],
+    [
+     "seen",
+     "d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6"
+    ],
+    [
+     "item",
+     "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53"
+    ],
+    [
+     "rule",
+     "two-seats"
+    ],
+    [
+     "seat",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "seat",
+     "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f"
+    ],
+    [
+     "seat",
+     "8419e480d6c129f1bfed276850feae7fe3a707c427e1de2ebd34e9a05ded3840"
+    ],
+    [
+     "closes",
+     "1798504494"
+    ]
+   ],
+   "content": "",
+   "sig": "2384e23ebce5e5d64b4e73c86a7e4a1d7366fb790bd5b35bd59c2298c86a154d4dc458e5f4664c32d5398caf977523085d3dd6da4f9b655d3d5ac3315ec4c16c"
+  },
+  {
+   "id": "b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9911,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8"
+    ],
+    [
+     "item",
+     "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2"
+    ],
+    [
+     "rule",
+     "two-seats"
+    ],
+    [
+     "seat",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "seat",
+     "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f"
+    ],
+    [
+     "seat",
+     "8419e480d6c129f1bfed276850feae7fe3a707c427e1de2ebd34e9a05ded3840"
+    ],
+    [
+     "closes",
+     "1798504494"
+    ]
+   ],
+   "content": "",
+   "sig": "64b69d1f72ff49af1dcf7b46b61a8ec4e814ba11d1d21aff4f2a037a94bf9593b5d8f777b35e66a193deb0a2beb530c6b41450f50fd1d526a2c9ee1c762048a9"
+  },
+  {
+   "id": "b5e25233814721872e857b6df1e3d9dc7dbabbf26a9c9dca01d1cc53bebb2755",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9914,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2"
+    ],
+    [
+     "stance",
+     "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53",
+     "support",
+     "bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8"
+    ],
+    [
+     "stance",
+     "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2",
+     "support",
+     "b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2"
+    ]
+   ],
+   "content": "",
+   "sig": "ec132d7ff883240f9f739c678904c7b6d6977b5e281194841630165001f832267f658c2bc06e2ba1cf7d82e3b297892f952169f9eb0872fcbafe9936d0bc672b"
+  },
+  {
+   "id": "423a47ed2ec440b26badbff290426ed0037a7441be1cb46aab18748ba880ddb7",
+   "pubkey": "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f",
+   "created_at": 1798500894,
+   "kind": 9914,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6"
+    ],
+    [
+     "seen",
+     "b5e25233814721872e857b6df1e3d9dc7dbabbf26a9c9dca01d1cc53bebb2755"
+    ],
+    [
+     "stance",
+     "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53",
+     "support",
+     "bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8"
+    ],
+    [
+     "stance",
+     "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2",
+     "support",
+     "b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2"
+    ]
+   ],
+   "content": "",
+   "sig": "c82d5880fec8404c2163dc4ff905adf172ab141d8420e8939015f430abbef850624f61989c64cd0ff6715d72f7b65cd99d6ec30f5ca2977021457876255785d1"
+  },
+  {
+   "id": "8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e",
+   "pubkey": "8419e480d6c129f1bfed276850feae7fe3a707c427e1de2ebd34e9a05ded3840",
+   "created_at": 1798500894,
+   "kind": 9914,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "seen",
+     "423a47ed2ec440b26badbff290426ed0037a7441be1cb46aab18748ba880ddb7"
+    ],
+    [
+     "stance",
+     "054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53",
+     "oppose",
+     "bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8"
+    ],
+    [
+     "undertake",
+     "d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6",
+     "accept"
+    ],
+    [
+     "as",
+     "eip155:11155111:0x457f193e51c9cabe5d233f24ddc47f77ead94a1c",
+     "24",
+     "1799105694",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "0x10510df45ea9cdcdce3933f4ef6957d7c30f8bd9f11d803b499eea402b4a192215cd413a2e1320e613346d18ffd3a305fbd847b0c6ed92a146bfa509981266ba1b"
+    ]
+   ],
+   "content": "Not ready, but I will measure.",
+   "sig": "7dc5fc93dcf534ee27b7ff7c7127ff77db17afd2c4ad782eee39661d2b93d514808cc588e83d07db4cf0a7c58d9b643d78b757cfeb4741a6d1eb456f59b6bc9b"
+  },
+  {
+   "id": "426a8c590c723536101ecc6e2cacfea377c153022f715d345b9a76ad8e944a89",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9912,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "b5e25233814721872e857b6df1e3d9dc7dbabbf26a9c9dca01d1cc53bebb2755"
+    ],
+    [
+     "seen",
+     "8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e"
+    ],
+    [
+     "roots",
+     "6db0f3565ec708844e35251528c2e806b092fcd5ae236880a631ee9a757d6f19",
+     "d7f1e56edd4d6ef1dd8bcf044271ed620c10e32885f3521e5c78825b8ee19da6",
+     "9"
+    ],
+    [
+     "cutoff",
+     "1798500894"
+    ]
+   ],
+   "content": "[\"054c9dd2ce39094d38f089ee4447c27478ffc5dff43fda2aa477de21cf104c53\",\"13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2\",\"423a47ed2ec440b26badbff290426ed0037a7441be1cb46aab18748ba880ddb7\",\"8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e\",\"b5e25233814721872e857b6df1e3d9dc7dbabbf26a9c9dca01d1cc53bebb2755\",\"b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2\",\"ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b\",\"bfdd4d7bb27a10aa32b253bc38ade8e15a5860f872b8fc59be15e8bbc22b11d8\",\"d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6\"]",
+   "sig": "22fa153493415fa29d1f6e7be9ae49d5b71e9846ee8d846dd05568146e781dc9d9ffc01fccb038509b18ed4e79096361b5b7dfe4d9fa58ae24aff878468ea937"
+  },
+  {
+   "id": "94d0f60a4c7f232938684768d9cb33a90a3d94b84ac68b5ea91f494f94841b85",
+   "pubkey": "8419e480d6c129f1bfed276850feae7fe3a707c427e1de2ebd34e9a05ded3840",
+   "created_at": 1798500894,
+   "kind": 9913,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e"
+    ],
+    [
+     "seen",
+     "426a8c590c723536101ecc6e2cacfea377c153022f715d345b9a76ad8e944a89"
+    ],
+    [
+     "record",
+     "426a8c590c723536101ecc6e2cacfea377c153022f715d345b9a76ad8e944a89"
+    ]
+   ],
+   "content": "{\"summary\":\"A and B support a pilot and a review. C opposes the pilot and will measure the failure rate.\",\"entries\":[{\"type\":\"agreement\",\"text\":\"A and B support the pilot.\",\"refs\":[\"b5e25233814721872e857b6df1e3d9dc7dbabbf26a9c9dca01d1cc53bebb2755\",\"423a47ed2ec440b26badbff290426ed0037a7441be1cb46aab18748ba880ddb7\"]},{\"type\":\"disagreement\",\"text\":\"C opposes it: not ready.\",\"refs\":[\"8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e\"]},{\"type\":\"action\",\"text\":\"C will measure the failure rate.\",\"refs\":[\"d47c4edda342ce4cf3107bb07c177bc08ea67724f5fbaa60973cc6a25e7572e6\",\"8e86df7b5e16b4813e28c387b88ff9a254e189cb9b4e22b0276dde8f078e196e\"]}]}",
+   "sig": "89f81e81d14ddfaa230769193bb1b462b3c5a6f7d5bab4b6371e431736efe7052271f3b9180e1279153baa4595fe9351810822e8959cffd4108a16cf51e60b98"
+  },
+  {
+   "id": "f5a50950585e8c02d4d7e1826e6d0d307d4764a7dd0d3276c2b889e4d4f1e83c",
+   "pubkey": "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0",
+   "created_at": 1798500894,
+   "kind": 9914,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "426a8c590c723536101ecc6e2cacfea377c153022f715d345b9a76ad8e944a89"
+    ],
+    [
+     "seen",
+     "94d0f60a4c7f232938684768d9cb33a90a3d94b84ac68b5ea91f494f94841b85"
+    ],
+    [
+     "record",
+     "426a8c590c723536101ecc6e2cacfea377c153022f715d345b9a76ad8e944a89",
+     "confirm"
+    ],
+    [
+     "minutes",
+     "94d0f60a4c7f232938684768d9cb33a90a3d94b84ac68b5ea91f494f94841b85",
+     "confirm"
+    ]
+   ],
+   "content": "",
+   "sig": "66d8921b391fb3818f77f11ca604a74628c686acb7a9525dbf4339b560b681bf837a47e74a45361d6d4328aae0d84e8d19346cfa86d4c4c9e19c50669e4d8dc1"
+  },
+  {
+   "id": "f6b2d642d895d729779ba8ed19693c3daab8a423a488cec722ef961d7daf48e6",
+   "pubkey": "0a46ea8efea92a1766d155e5807020b1ed4a4107556071eefb7e8f0c8ccc704f",
+   "created_at": 1798500983,
+   "kind": 9914,
+   "tags": [
+    [
+     "swarm-meeting",
+     "1"
+    ],
+    [
+     "E",
+     "ba3bd2420204d10792f857fe07c1f4742c2bdd298dcf1fcaf280779d3568e93b",
+     "",
+     "a062746f240905a0e7a170c385e03c53dadc74eef714a22df5943e21398635c0"
+    ],
+    [
+     "prev",
+     "423a47ed2ec440b26badbff290426ed0037a7441be1cb46aab18748ba880ddb7"
+    ],
+    [
+     "seen",
+     "f5a50950585e8c02d4d7e1826e6d0d307d4764a7dd0d3276c2b889e4d4f1e83c"
+    ],
+    [
+     "stance",
+     "13e8ce11b0982ff0b92790b466a6ab8a8d67de2a0981680b04765599572e39e2",
+     "withdraw",
+     "b619b6c5a3180fd6f1d74faba9834070c5122e8c83e2e85318edd762a14a70c2"
+    ]
+   ],
+   "content": "The review can wait.",
+   "sig": "c79cdfd0cfa138d6923ee1a1600ffc0f394cbd9adcecf6fdfbc0af2f14b78d4244ba1abc18f0e124374b171e03b0a298467a7b8a36aff71747a93f9e85ccac6a"
+  }
+ ],
+ "blobs": {}
+}

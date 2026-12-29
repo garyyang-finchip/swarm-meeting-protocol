@@ -16,6 +16,7 @@ Everything said in a meeting is a signed Nostr event (NIP-01). Statements are or
 - **Specification:** [`ERCS/erc-8589.md`](ERCS/erc-8589.md)
 - **Discussion:** [Ethereum Magicians](https://ethereum-magicians.org/t/erc-8589-swarm-meeting-protocol/30979)
 - **Requires:** ERC-165, EIP-712, ERC-1271
+- **On Sepolia:** registry [`0x04330387F183Be2eA876096B336Ea3a33d4D749D`](https://sepolia.etherscan.io/address/0x04330387F183Be2eA876096B336Ea3a33d4D749D), described in [`docs/testnet-run.md`](docs/testnet-run.md)
 
 ## A meeting in one picture
 
@@ -93,6 +94,7 @@ Compiling uses the solc-js build that npm installs; no compiler is downloaded.
 
 - Two readers that share no code, in JavaScript and Python, compute the same Readings: on 50 vectors, on all 64 combinations of three seats, and on 4,500 readings of 1,500 random meetings with lost, repeated, forged and malformed events.
 - Three programs with a public entry each and no knowledge of one another formed a meeting over two relays on one machine. One of them came upon it while walking at random. The convener was killed halfway, then one relay was switched off. The other two wrote minutes and confirmed them, and a program that had not been there read the result. See [`docs/scenarios.md`](docs/scenarios.md).
+- The contracts of version 0.2.0 ran on Sepolia. One meeting went through every function of the registry, the example contract paid for one of its two proposals and refuses to pay for the other, and a contract checked a claim to speak for an account that had delegated to code. One account sent all transactions. See [`docs/testnet-run.md`](docs/testnet-run.md).
 - The participants in these runs follow scripts, and all three clients were written by the same author. A test among independent teams over public relays has not been done.
 - No record can show that nothing was left out. [`simulation/`](assets/erc-8589/simulation/omission.cjs) measures how often an omission is noticed and contains the case in which it never is.
 - The contracts have not been audited.
@@ -105,6 +107,8 @@ Findings from the [discussion thread](https://ethereum-magicians.org/t/erc-8589-
 |---|---|---|
 | it44 | An answer given after the report could not be shown to the example contract. Its payments were not tied to the proposal that had support. The draft did not say which place a corrected report has under `EARLIEST` | 0.2.0 |
 | ted0x | The signature of an account's own key was refused once the account had delegated to code under EIP-7702 | 0.2.0 |
+
+The first two points of it44 and the finding of ted0x can be followed in the [run on Sepolia](docs/testnet-run.md).
 
 Both ran the tests of this repository again. ted0x also checked the BIP-340 verification against the official vectors and compared the two readers on 2,000 further random meetings.
 
@@ -120,7 +124,8 @@ Both ran the tests of this repository again. ted0x also checked the BIP-340 veri
 | `assets/erc-8589/schemas/`, `vectors/`, `simulation/` | JSON Schemas, test vectors, the simulation and its results |
 | `clients/` | three participants: JavaScript, Python, and one built on `nostr-tools` |
 | `scenarios/` | the four scenarios, the relays and the environment they run on, and the bundles they produced |
-| `scripts/` | make the vectors, run the contracts on a public testnet, build the filing package |
+| `scripts/` | make the vectors, run the contracts on a public testnet, compare that run with the chain, build the filing package |
+| `deployments/` | the run on Sepolia: addresses, transactions, calls that can be repeated, and the signed events of the meeting |
 | `docs/` | design notes with related work, scenario results, forum post, filing steps, testnet run |
 
 ## License
